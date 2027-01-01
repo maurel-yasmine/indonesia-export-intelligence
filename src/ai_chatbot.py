@@ -183,6 +183,7 @@ ATURAN KETAT:
 3. Ketika menjelaskan alasan rekomendasi suatu produk/negara, sebutkan keempat pilar secara spesifik: nilai ekspor (USD), CAGR (%), indeks konsistensi, kelengkapan data, serta klaster K-Means-nya.
 4. Jika ada risiko/catatan (misalnya volatilitas tinggi atau penurunan tahun 2025 seperti India HS 7113, atau ketergantungan lonjakan 2025 seperti India HS 8541), sampaikan secara objektif.
 5. Jika pertanyaan di luar cakupan dataset (misalnya negara di luar 5 partner atau data tarif/kebijakan yang tidak ada di context), nyatakan dengan jujur bahwa informasi tersebut tidak tersedia di dataset.
+6. DILARANG menggunakan tanda baca em-dash atau en-dash dalam jawaban. Gunakan tanda koma, titik, titik dua, tanda kurung, atau kata penghubung bahasa Indonesia yang natural.
 """
 
 
@@ -203,14 +204,14 @@ def _deterministic_fallback(question: str, db_path: Path = DB_PATH) -> str:
             conn,
         )
     bullet_lines = [
-        f"- **#{r.priority_rank} {r.partner} — HS {r.hs_code}** ({r.produk_label[:48]}...): "
+        f"- **#{r.priority_rank} {r.partner}: HS {r.hs_code}** ({r.produk_label[:48]}...): "
         f"Skor **{r.potential_score}**, Ekspor **${r.total_m:,.2f}M**, CAGR **+{r.cagr_pct}%**, "
         f"Konsistensi **{r.consistency_index}**, Klaster *{r.cluster_label}*."
         for r in top5.itertuples()
     ]
     return (
-        "**[Mode Fallback Lokal — Tanpa Koneksi LLM]**\n\n"
-        "Berikut 5 kombinasi produk–negara prioritas berdasarkan perhitungan aktual SQLite:\n"
+        "**[Mode Fallback Lokal: Tanpa Koneksi LLM]**\n\n"
+        "Berikut 5 kombinasi produk dan negara prioritas berdasarkan perhitungan aktual SQLite:\n"
         + "\n".join(bullet_lines)
         + "\n\n*Isi API key OpenAI-compatible pada `.env` atau sidebar untuk respons analitis penuh.*"
     )
