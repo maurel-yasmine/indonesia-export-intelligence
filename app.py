@@ -575,33 +575,27 @@ with tab2:
                          f"CAGR {r.cagr_pct:+.1f}%, konsistensi {r.consistency_index:.2f}, masuk {r.cluster_label}."
                 )
                 rows_html.append(
-                    f"""
-                    <tr style="border-bottom:1px solid #ECEAE4;">
-                        <td style="padding:0.65rem 0.6rem; font-weight:700; color:#1B365D;">#{r.priority_rank}</td>
-                        <td style="padding:0.65rem 0.6rem;"><strong>{r.partner}</strong><br><span style="color:#5A6270;font-size:0.8rem;">HS {r.hs_code} · {r.sector}</span></td>
-                        <td style="padding:0.65rem 0.6rem; font-weight:700;">{r.potential_score:.2f}</td>
-                        <td style="padding:0.65rem 0.6rem;">{fmt_usd(r.total_export_usd)}<br><span style="color:#5A6270;font-size:0.8rem;">CAGR {r.cagr_pct:+.1f}%</span></td>
-                        <td style="padding:0.65rem 0.6rem;">{badge}<br><span style="font-size:0.82rem;color:#374151;">{alasan}</span></td>
-                    </tr>
-                    """
+                    f'<tr style="border-bottom:1px solid #ECEAE4;">'
+                    f'<td style="padding:0.65rem 0.6rem; font-weight:700; color:#1B365D;">#{r.priority_rank}</td>'
+                    f'<td style="padding:0.65rem 0.6rem;"><strong>{r.partner}</strong><br><span style="color:#5A6270;font-size:0.8rem;">HS {r.hs_code} · {r.sector}</span></td>'
+                    f'<td style="padding:0.65rem 0.6rem; font-weight:700;">{r.potential_score:.2f}</td>'
+                    f'<td style="padding:0.65rem 0.6rem;">{fmt_usd(r.total_export_usd)}<br><span style="color:#5A6270;font-size:0.8rem;">CAGR {r.cagr_pct:+.1f}%</span></td>'
+                    f'<td style="padding:0.65rem 0.6rem;">{badge}<br><span style="font-size:0.82rem;color:#374151;">{alasan}</span></td>'
+                    f'</tr>'
                 )
-            st.markdown(
-                f"""
-                <table style="width:100%; border-collapse:collapse; background:#FFFFFF; border:1px solid #E2DFD8; border-radius:6px; font-size:0.86rem; margin-bottom:1.3rem;">
-                    <thead>
-                        <tr style="background:#F1EFEA; text-align:left; font-size:0.77rem; text-transform:uppercase; letter-spacing:0.05em; color:#5A6270;">
-                            <th style="padding:0.6rem;">Rank</th>
-                            <th style="padding:0.6rem;">Partner & Komoditas</th>
-                            <th style="padding:0.6rem;">Skor</th>
-                            <th style="padding:0.6rem;">Skala & CAGR</th>
-                            <th style="padding:0.6rem;">Status & Alasan Rekomendasi</th>
-                        </tr>
-                    </thead>
-                    <tbody>{"".join(rows_html)}</tbody>
-                </table>
-                """,
-                unsafe_allow_html=True,
+            table_html = (
+                '<table style="width:100%; border-collapse:collapse; background:#FFFFFF; border:1px solid #E2DFD8; border-radius:6px; font-size:0.86rem; margin-bottom:1.3rem;">'
+                '<thead><tr style="background:#F1EFEA; text-align:left; font-size:0.77rem; text-transform:uppercase; letter-spacing:0.05em; color:#5A6270;">'
+                '<th style="padding:0.6rem;">Rank</th>'
+                '<th style="padding:0.6rem;">Partner &amp; Komoditas</th>'
+                '<th style="padding:0.6rem;">Skor</th>'
+                '<th style="padding:0.6rem;">Skala &amp; CAGR</th>'
+                '<th style="padding:0.6rem;">Status &amp; Alasan Rekomendasi</th>'
+                '</tr></thead>'
+                f'<tbody>{"".join(rows_html)}</tbody>'
+                '</table>'
             )
+            st.markdown(table_html, unsafe_allow_html=True)
 
     col_a, col_b = st.columns([1.15, 1], gap="large")
 
