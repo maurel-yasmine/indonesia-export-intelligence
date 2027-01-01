@@ -1,5 +1,5 @@
 """
-Indonesia Export Market Intelligence (2020-2025) — Bagian 3 & 4.
+Indonesia Export Market Intelligence (2020-2025): Bagian 3 & 4.
 
 Editorial policy-grade analytical dashboard for Pusat SK IKAD, BSKLN,
 Kementerian Luar Negeri Republik Indonesia.
@@ -370,7 +370,7 @@ st.markdown(
     """
     <div class="masthead">
         <div class="masthead-kicker">Pusat SK IKAD · BSKLN · Kementerian Luar Negeri Republik Indonesia</div>
-        <h1 class="masthead-title">Indonesia Export Market Intelligence (2020–2025)</h1>
+        <h1 class="masthead-title">Indonesia Export Market Intelligence (2020 s.d. 2025)</h1>
         <p class="masthead-sub">
             Pemetaan potensi pengembangan ekspor Indonesia pada 35 komoditas HS 4-digit di 5 negara partner utama
             (China, Jepang, India, Amerika Serikat, Korea Selatan) berbasis data resmi UN Comtrade API.
@@ -409,7 +409,7 @@ with tab1:
     )
     if len(yr_exp) >= 2 and yr_exp.iloc[-2] > 0:
         yoy_latest = (yr_exp.iloc[-1] - yr_exp.iloc[-2]) / yr_exp.iloc[-2] * 100
-        yoy_label = f"{yr_exp.index[-2]}–{yr_exp.index[-1]}"
+        yoy_label = f"{yr_exp.index[-2]} ke {yr_exp.index[-1]}"
     else:
         yoy_latest, yoy_label = 0.0, "N/A"
 
@@ -475,7 +475,7 @@ with tab1:
         .sort_values("hs_code")
     )
     hs_display_map = {
-        f"{r.hs_code} — {r.produk_label[:78]}": r.hs_code for r in hs_options.itertuples()
+        f"{r.hs_code}: {r.produk_label[:78]}": r.hs_code for r in hs_options.itertuples()
     }
     if hs_display_map:
         default_idx = next((i for i, k in enumerate(hs_display_map) if k.startswith("8541")), 0)
@@ -513,14 +513,17 @@ with tab1:
     if not top_partner_exp.empty:
         leader = top_partner_exp.index[0]
         leader_share = top_partner_exp.iloc[0] / max(total_exp, 1) * 100
+        active_hs_count = int(raw_filt["hs_code"].nunique())
+        balance_word = "surplus" if trade_bal >= 0 else "defisit"
         st.markdown(
             f"""
             <div class="editorial-note">
-                <strong>Ringkasan Analitis:</strong> Pada cakupan 35 komoditas HS4 ({year_range[0]}–{year_range[1]}),
-                Indonesia membukukan surplus sebesar <strong>{fmt_usd(trade_bal)}</strong>.
-                <strong>{leader}</strong> merupakan tujuan ekspor terbesar dengan pangsa <strong>{leader_share:.1f}%</strong>.
-                Namun, skala besar tidak otomatis mencerminkan pertumbuhan yang cepat dan stabil — tab
-                <em>Potensi & Rekomendasi</em> memeringkat kombinasi produk–negara berdasarkan empat pilar terukur.
+                <strong>Ringkasan Analitis:</strong> Pada cakupan <strong>{active_hs_count} komoditas HS4</strong>
+                (periode {year_range[0]} s.d. {year_range[1]}), Indonesia membukukan {balance_word} sebesar
+                <strong>{fmt_usd(abs(trade_bal))}</strong>. <strong>{leader}</strong> merupakan tujuan ekspor terbesar
+                dengan pangsa <strong>{leader_share:.1f}%</strong>. Namun, skala ekspor yang besar tidak otomatis
+                mencerminkan pertumbuhan yang cepat dan stabil. Gunakan tab <em>Potensi &amp; Rekomendasi</em>
+                untuk melihat pemeringkatan kombinasi produk dan negara berdasarkan empat pilar terukur.
             </div>
             """,
             unsafe_allow_html=True,
@@ -532,7 +535,7 @@ with tab1:
 with tab2:
     st.markdown('<div class="sec-title">Rekomendasi Prioritas Pengembangan Ekspor (Top 5)</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sec-note">Skor Komposit (0–100) menggabungkan Nilai Ekspor (30%), CAGR (30%), Konsistensi Pertumbuhan (25%), dan Kelengkapan Data (15%).</div>',
+        '<div class="sec-note">Skor Komposit (0 sampai 100) menggabungkan Nilai Ekspor (30%), CAGR (30%), Konsistensi Pertumbuhan (25%), dan Kelengkapan Data (15%).</div>',
         unsafe_allow_html=True,
     )
 
@@ -542,10 +545,10 @@ with tab2:
             f"""
             <div class="flagship-panel">
                 <div class="flagship-label">Prioritas Utama · Peringkat #1 · {top1['cluster_label']}</div>
-                <div class="flagship-headline">{top1['partner']} — HS {top1['hs_code']} ({top1['sector']}) · Skor {top1['potential_score']:.2f} / 100</div>
+                <div class="flagship-headline">{top1['partner']}: HS {top1['hs_code']} ({top1['sector']}) · Skor {top1['potential_score']:.2f} / 100</div>
                 <div class="flagship-body">
                     <strong>Komoditas:</strong> {top1['produk_label']}<br>
-                    Total ekspor 2020–2025 mencapai <strong>{fmt_usd(top1['total_export_usd'])}</strong>
+                    Total ekspor 2020 s.d. 2025 mencapai <strong>{fmt_usd(top1['total_export_usd'])}</strong>
                     (ekspor 2025: <strong>{fmt_usd(top1['latest_export_usd'])}</strong>), dengan pertumbuhan CAGR
                     <strong>{top1['cagr_pct']:+.1f}%</strong>, indeks konsistensi <strong>{top1['consistency_index']:.2f}</strong>,
                     dan kelengkapan data <strong>{top1['completeness_ratio']*100:.0f}%</strong> ({int(top1['years_available'])}/6 tahun).
@@ -643,7 +646,7 @@ with tab2:
             log_x=True,
             color_continuous_scale="Teal",
             labels={
-                "total_export_usd": "Total Ekspor 2020–2025 (USD, log)",
+                "total_export_usd": "Total Ekspor 2020 s.d. 2025 (USD, log)",
                 "cagr_pct": "CAGR (%, cap 150%)",
                 "consistency_index": "Konsistensi",
             },
@@ -676,7 +679,7 @@ with tab2:
                 hide_index=True,
             )
 
-    with st.expander("Tabel Lengkap Skor Potensi (173 Pasangan Produk–Negara)"):
+    with st.expander("Tabel Lengkap Skor Potensi (173 Pasangan Produk dan Negara)"):
         st.dataframe(
             mart_filt[
                 [
@@ -693,7 +696,7 @@ with tab2:
 # TAB 3: Pemodelan ML (K-Means) & Uji Konsistensi 3 Skenario (Soal 3d & 2C)
 # ===========================================================================
 with tab3:
-    st.markdown('<div class="sec-title">Segmentasi Pasar Ekspor — K-Means Clustering (k = 4)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Segmentasi Pasar Ekspor: K-Means Clustering (k = 4)</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="sec-note">Unsupervised clustering pada 4 fitur terstandarisasi (StandardScaler + log1p + CAGR winsorizing).</div>',
         unsafe_allow_html=True,
@@ -791,7 +794,7 @@ with tab3:
     )
 
     st.divider()
-    st.markdown('<div class="sec-title">Evaluasi Konsistensi Hasil Analisis — 3 Skenario (Bagian 2C)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Evaluasi Konsistensi Hasil Analisis: 3 Skenario (Bagian 2C)</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="sec-note">Menguji keandalan rekomendasi terhadap hilangnya data 2025, lonjakan ekspor +100%, dan penghapusan indikator konsistensi.</div>',
         unsafe_allow_html=True,
@@ -853,7 +856,7 @@ with tab4:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    user_prompt = st.chat_input("Tanyakan analisis perdagangan Indonesia (2020–2025)...")
+    user_prompt = st.chat_input("Tanyakan analisis perdagangan Indonesia (2020 s.d. 2025)...")
     active_prompt = clicked_prompt or user_prompt
 
     if active_prompt:
@@ -885,7 +888,7 @@ with tab4:
         e3.metric("Akurat Penuh", f"{ai_eval['exact_match_count']} / {ai_eval['total_questions']}")
 
         for item in ai_eval["results"]:
-            with st.expander(f"[{item['verdict']}] {item['category']} — {item['question']}"):
+            with st.expander(f"[{item['verdict']}] {item['category']}: {item['question']}"):
                 st.markdown(f"**Ground Truth (Perhitungan Aktual SQLite):**\n> {item['ground_truth']}")
                 st.markdown(f"**Jawaban AI (`{item['model']}`):**\n{item['ai_answer']}")
     else:
@@ -920,7 +923,7 @@ with tab5:
         hide_index=True,
     )
 
-    st.markdown('<div class="sec-title">Cuplikan Data Mentah (`raw_trade_data` — 9 Kolom Wajib)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Cuplikan Data Mentah (`raw_trade_data`: 9 Kolom Wajib)</div>', unsafe_allow_html=True)
     st.dataframe(
         raw_df[
             [
