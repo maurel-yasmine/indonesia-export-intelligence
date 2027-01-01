@@ -1,0 +1,105 @@
+{
+  "algorithm": "K-Means Clustering",
+  "features": [
+    "log_export_value",
+    "cagr_pct",
+    "consistency_index",
+    "completeness_ratio"
+  ],
+  "preprocessing": [
+    "log1p transformation on total_export_usd to reduce right-skewness",
+    "CAGR winsorization to [-50%, +150%] to mitigate small-base outlier distortion",
+    "StandardScaler (z-score normalization) so all features contribute equally to Euclidean distance"
+  ],
+  "hyperparameters": {
+    "n_clusters": 4,
+    "init": "k-means++",
+    "n_init": 20,
+    "max_iter": 300,
+    "random_state": 42
+  },
+  "pca_explained_variance_ratio": [
+    0.4522,
+    0.3005
+  ],
+  "k_selection_metrics": [
+    {
+      "k": 2,
+      "inertia": 475.81,
+      "silhouette_score": 0.6711,
+      "davies_bouldin_index": 0.8657
+    },
+    {
+      "k": 3,
+      "inertia": 371.63,
+      "silhouette_score": 0.2703,
+      "davies_bouldin_index": 1.2039
+    },
+    {
+      "k": 4,
+      "inertia": 284.86,
+      "silhouette_score": 0.3163,
+      "davies_bouldin_index": 1.0341
+    },
+    {
+      "k": 5,
+      "inertia": 236.14,
+      "silhouette_score": 0.3162,
+      "davies_bouldin_index": 0.9516
+    },
+    {
+      "k": 6,
+      "inertia": 195.13,
+      "silhouette_score": 0.2977,
+      "davies_bouldin_index": 0.9849
+    }
+  ],
+  "chosen_k_metrics": {
+    "k": 4,
+    "inertia": 284.86,
+    "silhouette_score": 0.3163,
+    "davies_bouldin_index": 1.0341
+  },
+  "cluster_profiles": [
+    {
+      "cluster_id": 3,
+      "count": 10,
+      "mean_potential_score": 79.046,
+      "mean_export_usd_m": 2818.778,
+      "mean_cagr_pct": 135.01,
+      "mean_consistency": 0.619,
+      "mean_completeness": 0.95,
+      "cluster_label": "Tier 1: Priority Growth Stars"
+    },
+    {
+      "cluster_id": 1,
+      "count": 88,
+      "mean_potential_score": 66.061,
+      "mean_export_usd_m": 3217.027,
+      "mean_cagr_pct": 13.138,
+      "mean_consistency": 0.713,
+      "mean_completeness": 0.998,
+      "cluster_label": "Tier 2: Stable Mature Markets"
+    },
+    {
+      "cluster_id": 0,
+      "count": 67,
+      "mean_potential_score": 56.488,
+      "mean_export_usd_m": 2562.446,
+      "mean_cagr_pct": -3.957,
+      "mean_consistency": 0.521,
+      "mean_completeness": 0.983,
+      "cluster_label": "Tier 3: Stagnant / Contracting"
+    },
+    {
+      "cluster_id": 2,
+      "count": 8,
+      "mean_potential_score": 40.556,
+      "mean_export_usd_m": 10.308,
+      "mean_cagr_pct": 31.68,
+      "mean_consistency": 0.494,
+      "mean_completeness": 0.438,
+      "cluster_label": "Tier 4: Low Priority / Incomplete"
+    }
+  ]
+}

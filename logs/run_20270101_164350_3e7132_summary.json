@@ -1,0 +1,10 @@
+{
+  "run_id": "run_20270101_164350_3e7132",
+  "started_at": "2027-01-01T16:43:50.624763+00:00",
+  "total_batches": 1,
+  "success_batches": 1,
+  "empty_batches": 0,
+  "failed_batches": 0,
+  "total_records_upserted": 70,
+  "finished_at": "2027-01-01T16:43:52.126604+00:00"
+}

@@ -1,0 +1,40 @@
+2027-01-01 23:40:54 | INFO    | Fetching official HS 4-digit reference table from UN Comtrade...
+2027-01-01 23:41:02 | INFO    | Saved 1266 HS 4-digit descriptions to hs_reference.json
+2027-01-01 23:41:02 | INFO    | Starting acquisition run_20270101_164054_f6458b | 30 batches | 35 HS4 codes
+2027-01-01 23:41:05 | INFO    | [1/30] SUCCESS | China           2020 | fetched=65 | upserted=65 | 2590ms
+2027-01-01 23:41:09 | INFO    | [2/30] SUCCESS | Jepang          2020 | fetched=68 | upserted=68 | 1955ms
+2027-01-01 23:41:13 | INFO    | [3/30] SUCCESS | India           2020 | fetched=63 | upserted=63 | 1872ms
+2027-01-01 23:41:17 | INFO    | [4/30] SUCCESS | Amerika Serikat 2020 | fetched=64 | upserted=64 | 1576ms
+2027-01-01 23:41:22 | INFO    | [5/30] SUCCESS | Korea Selatan   2020 | fetched=67 | upserted=67 | 2120ms
+2027-01-01 23:41:31 | INFO    | [6/30] SUCCESS | China           2021 | fetched=69 | upserted=69 | 7485ms
+2027-01-01 23:41:37 | INFO    | [7/30] SUCCESS | Jepang          2021 | fetched=65 | upserted=65 | 3646ms
+2027-01-01 23:41:43 | INFO    | [8/30] SUCCESS | India           2021 | fetched=60 | upserted=60 | 3450ms
+2027-01-01 23:41:50 | INFO    | [9/30] SUCCESS | Amerika Serikat 2021 | fetched=66 | upserted=66 | 4791ms
+2027-01-01 23:41:54 | INFO    | [10/30] SUCCESS | Korea Selatan   2021 | fetched=66 | upserted=66 | 1844ms
+2027-01-01 23:41:58 | INFO    | [11/30] SUCCESS | China           2022 | fetched=70 | upserted=70 | 1647ms
+2027-01-01 23:42:02 | INFO    | [12/30] SUCCESS | Jepang          2022 | fetched=68 | upserted=68 | 1660ms
+2027-01-01 23:42:07 | INFO    | [13/30] SUCCESS | India           2022 | fetched=60 | upserted=60 | 2477ms
+2027-01-01 23:42:13 | INFO    | [14/30] SUCCESS | Amerika Serikat 2022 | fetched=67 | upserted=67 | 3702ms
+2027-01-01 23:42:18 | INFO    | [15/30] SUCCESS | Korea Selatan   2022 | fetched=67 | upserted=67 | 2516ms
+2027-01-01 23:42:22 | INFO    | [16/30] SUCCESS | China           2023 | fetched=69 | upserted=69 | 1457ms
+2027-01-01 23:42:28 | INFO    | [17/30] SUCCESS | Jepang          2023 | fetched=68 | upserted=68 | 3519ms
+2027-01-01 23:42:32 | INFO    | [18/30] SUCCESS | India           2023 | fetched=63 | upserted=63 | 1719ms
+2027-01-01 23:42:39 | INFO    | [19/30] SUCCESS | Amerika Serikat 2023 | fetched=63 | upserted=63 | 5144ms
+2027-01-01 23:42:43 | INFO    | [20/30] SUCCESS | Korea Selatan   2023 | fetched=66 | upserted=66 | 1814ms
+2027-01-01 23:42:51 | INFO    | [21/30] SUCCESS | China           2024 | fetched=70 | upserted=70 | 5472ms
+2027-01-01 23:42:56 | INFO    | [22/30] SUCCESS | Jepang          2024 | fetched=67 | upserted=67 | 2463ms
+2027-01-01 23:43:00 | INFO    | [23/30] SUCCESS | India           2024 | fetched=66 | upserted=66 | 2153ms
+2027-01-01 23:43:05 | INFO    | [24/30] SUCCESS | Amerika Serikat 2024 | fetched=64 | upserted=64 | 2765ms
+2027-01-01 23:43:10 | INFO    | [25/30] SUCCESS | Korea Selatan   2024 | fetched=69 | upserted=69 | 2517ms
+2027-01-01 23:43:16 | INFO    | [26/30] SUCCESS | China           2025 | fetched=70 | upserted=70 | 3148ms
+2027-01-01 23:43:22 | INFO    | [27/30] SUCCESS | Jepang          2025 | fetched=69 | upserted=69 | 4291ms
+2027-01-01 23:43:29 | INFO    | [28/30] SUCCESS | India           2025 | fetched=62 | upserted=62 | 4041ms
+2027-01-01 23:43:33 | INFO    | [29/30] SUCCESS | Amerika Serikat 2025 | fetched=65 | upserted=65 | 2205ms
+2027-01-01 23:43:38 | INFO    | [30/30] SUCCESS | Korea Selatan   2025 | fetched=67 | upserted=67 | 2215ms
+2027-01-01 23:43:38 | INFO    | Exported 1983 raw rows to C:\Users\ACER\.gemini\antigravity\scratch\kemlu-analytic-engineer\data\raw\raw_trade_data.csv
+2027-01-01 23:43:38 | INFO    | Acquisition complete: {"run_id": "run_20270101_164054_f6458b", "started_at": "2027-01-01T16:41:02.593121+00:00", "total_batches": 30, "success_batches": 30, "empty_batches": 0, "failed_batches": 0, "total_records_upserted": 1983, "finished_at": "2027-01-01T16:43:38.290079+00:00"}
+2027-01-01 23:43:50 | INFO    | Loaded cached HS reference (1266 entries) from hs_reference.json
+2027-01-01 23:43:50 | INFO    | Starting acquisition run_20270101_164350_3e7132 | 1 batches | 35 HS4 codes
+2027-01-01 23:43:52 | INFO    | [1/1] SUCCESS | China           2025 | fetched=70 | upserted=70 | 1488ms
+2027-01-01 23:43:52 | INFO    | Exported 1983 raw rows to C:\Users\ACER\.gemini\antigravity\scratch\kemlu-analytic-engineer\data\raw\raw_trade_data.csv
+2027-01-01 23:43:52 | INFO    | Acquisition complete: {"run_id": "run_20270101_164350_3e7132", "started_at": "2027-01-01T16:43:50.624763+00:00", "total_batches": 1, "success_batches": 1, "empty_batches": 0, "failed_batches": 0, "total_records_upserted": 70, "finished_at": "2027-01-01T16:43:52.126604+00:00"}

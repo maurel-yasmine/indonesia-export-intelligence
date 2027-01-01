@@ -1,0 +1,520 @@
+scenario_name,partner,hs_code,produk_label,baseline_rank,scenario_rank,rank_change,baseline_score,scenario_score,score_diff
+S1_Missing_Latest_Year_2025,Amerika Serikat,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",1,1,0,90.95,90.16,-0.79
+S1_Missing_Latest_Year_2025,Korea Selatan,7601,Aluminium; unwrought,2,3,-1,87.44,86.04,-1.4
+S1_Missing_Latest_Year_2025,China,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,3,2,1,85.84,89.56,3.72
+S1_Missing_Latest_Year_2025,India,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",4,13,-9,84.1,75.02,-9.08
+S1_Missing_Latest_Year_2025,India,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",5,4,1,78.9,85.29,6.39
+S1_Missing_Latest_Year_2025,China,2603,Copper ores and concentrates,6,5,1,77.46,78.12,0.66
+S1_Missing_Latest_Year_2025,Amerika Serikat,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",7,16,-9,76.01,73.58,-2.43
+S1_Missing_Latest_Year_2025,China,7202,Ferro-alloys,8,12,-4,75.55,75.04,-0.51
+S1_Missing_Latest_Year_2025,Jepang,2711,Petroleum gases and other gaseous hydrocarbons,9,8,1,75.23,76.07,0.84
+S1_Missing_Latest_Year_2025,Jepang,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",10,14,-4,74.9,74.18,-0.72
+S1_Missing_Latest_Year_2025,China,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,11,19,-8,73.8,72.38,-1.42
+S1_Missing_Latest_Year_2025,Korea Selatan,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",12,119,-107,73.2,59.62,-13.58
+S1_Missing_Latest_Year_2025,India,1804,"Cocoa; butter, fat and oil",13,17,-4,72.6,73.04,0.44
+S1_Missing_Latest_Year_2025,Jepang,7403,"Copper; refined and copper alloys, unwrought",14,132,-118,72.01,57.59,-14.42
+S1_Missing_Latest_Year_2025,India,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",15,21,-6,71.67,71.52,-0.15
+S1_Missing_Latest_Year_2025,Jepang,7219,Stainless steel; flat-rolled products of width of 600mm or more,16,169,-153,71.4,33.83,-37.57
+S1_Missing_Latest_Year_2025,Jepang,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,17,24,-7,71.12,70.4,-0.72
+S1_Missing_Latest_Year_2025,Korea Selatan,7202,Ferro-alloys,18,23,-5,71.08,70.74,-0.34
+S1_Missing_Latest_Year_2025,Amerika Serikat,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,19,26,-7,70.83,69.39,-1.44
+S1_Missing_Latest_Year_2025,Jepang,3102,"Fertilizers; mineral or chemical, nitrogenous",20,18,2,70.61,72.85,2.24
+S1_Missing_Latest_Year_2025,Amerika Serikat,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",21,28,-7,70.44,69.25,-1.19
+S1_Missing_Latest_Year_2025,India,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,22,33,-11,69.94,68.71,-1.23
+S1_Missing_Latest_Year_2025,Jepang,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",23,31,-8,69.93,69.05,-0.88
+S1_Missing_Latest_Year_2025,China,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",24,43,-19,69.88,67.67,-2.21
+S1_Missing_Latest_Year_2025,Amerika Serikat,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",25,6,19,69.77,77.58,7.81
+S1_Missing_Latest_Year_2025,Jepang,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",26,29,-3,69.72,69.12,-0.6
+S1_Missing_Latest_Year_2025,China,1804,"Cocoa; butter, fat and oil",27,39,-12,69.42,67.73,-1.69
+S1_Missing_Latest_Year_2025,Amerika Serikat,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",28,30,-2,69.2,69.11,-0.09
+S1_Missing_Latest_Year_2025,Jepang,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",29,36,-7,69.06,68.45,-0.61
+S1_Missing_Latest_Year_2025,India,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",30,52,-22,68.22,67.05,-1.17
+S1_Missing_Latest_Year_2025,China,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",31,61,-30,68.11,66.07,-2.04
+S1_Missing_Latest_Year_2025,China,7601,Aluminium; unwrought,32,58,-26,68.11,66.44,-1.67
+S1_Missing_Latest_Year_2025,Amerika Serikat,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",33,22,11,68.1,70.97,2.87
+S1_Missing_Latest_Year_2025,Jepang,4412,"Plywood, veneered panels and similar laminated wood",34,47,-13,68.1,67.47,-0.63
+S1_Missing_Latest_Year_2025,India,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",35,55,-20,67.91,66.65,-1.26
+S1_Missing_Latest_Year_2025,India,2603,Copper ores and concentrates,36,9,27,67.79,75.97,8.18
+S1_Missing_Latest_Year_2025,India,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",37,15,22,67.44,73.6,6.16
+S1_Missing_Latest_Year_2025,China,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",38,65,-27,67.36,65.43,-1.93
+S1_Missing_Latest_Year_2025,China,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",39,71,-32,67.16,65.03,-2.13
+S1_Missing_Latest_Year_2025,Amerika Serikat,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",40,62,-22,67.12,65.83,-1.29
+S1_Missing_Latest_Year_2025,China,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",41,35,6,66.87,68.45,1.58
+S1_Missing_Latest_Year_2025,Korea Selatan,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,42,79,-37,66.71,64.57,-2.14
+S1_Missing_Latest_Year_2025,Amerika Serikat,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",43,69,-26,66.46,65.22,-1.24
+S1_Missing_Latest_Year_2025,China,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",44,27,17,66.46,69.31,2.85
+S1_Missing_Latest_Year_2025,India,6109,"T-shirts, singlets and other vests; knitted or crocheted",45,51,-6,66.45,67.19,0.74
+S1_Missing_Latest_Year_2025,Amerika Serikat,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",46,72,-26,66.35,64.95,-1.4
+S1_Missing_Latest_Year_2025,India,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",47,37,10,66.19,68.12,1.93
+S1_Missing_Latest_Year_2025,China,2711,Petroleum gases and other gaseous hydrocarbons,48,40,8,66.17,67.72,1.55
+S1_Missing_Latest_Year_2025,Jepang,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",49,34,15,66.16,68.51,2.35
+S1_Missing_Latest_Year_2025,Jepang,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",50,67,-17,65.95,65.36,-0.59
+S1_Missing_Latest_Year_2025,Jepang,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,51,76,-25,65.93,64.81,-1.12
+S1_Missing_Latest_Year_2025,Korea Selatan,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",52,73,-21,65.86,64.88,-0.98
+S1_Missing_Latest_Year_2025,Jepang,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",53,48,5,65.83,67.37,1.54
+S1_Missing_Latest_Year_2025,Jepang,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",54,78,-24,65.77,64.58,-1.19
+S1_Missing_Latest_Year_2025,Jepang,7202,Ferro-alloys,55,168,-113,65.77,38.76,-27.01
+S1_Missing_Latest_Year_2025,Korea Selatan,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",56,64,-8,65.72,65.44,-0.28
+S1_Missing_Latest_Year_2025,China,4011,"New pneumatic tyres, of rubber",57,77,-20,65.7,64.59,-1.11
+S1_Missing_Latest_Year_2025,Amerika Serikat,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",58,98,-40,65.53,62.2,-3.33
+S1_Missing_Latest_Year_2025,China,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",59,82,-23,65.49,64.05,-1.44
+S1_Missing_Latest_Year_2025,Amerika Serikat,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",60,80,-20,65.48,64.42,-1.06
+S1_Missing_Latest_Year_2025,Korea Selatan,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",61,38,23,65.45,67.86,2.41
+S1_Missing_Latest_Year_2025,Amerika Serikat,6109,"T-shirts, singlets and other vests; knitted or crocheted",62,81,-19,65.4,64.09,-1.31
+S1_Missing_Latest_Year_2025,Jepang,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",63,86,-23,65.32,63.47,-1.85
+S1_Missing_Latest_Year_2025,India,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",64,32,32,65.22,68.81,3.59
+S1_Missing_Latest_Year_2025,India,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",65,42,23,65.16,67.69,2.53
+S1_Missing_Latest_Year_2025,Jepang,2603,Copper ores and concentrates,66,20,46,65.09,72.14,7.05
+S1_Missing_Latest_Year_2025,India,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,67,170,-103,65.05,26.25,-38.8
+S1_Missing_Latest_Year_2025,Amerika Serikat,4011,"New pneumatic tyres, of rubber",68,53,15,64.85,66.93,2.08
+S1_Missing_Latest_Year_2025,Amerika Serikat,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",69,54,15,64.83,66.76,1.93
+S1_Missing_Latest_Year_2025,India,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",70,91,-21,64.8,63.1,-1.7
+S1_Missing_Latest_Year_2025,Amerika Serikat,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",71,57,14,64.79,66.48,1.69
+S1_Missing_Latest_Year_2025,Amerika Serikat,4412,"Plywood, veneered panels and similar laminated wood",72,88,-16,64.57,63.31,-1.26
+S1_Missing_Latest_Year_2025,Jepang,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",73,45,28,64.52,67.66,3.14
+S1_Missing_Latest_Year_2025,Korea Selatan,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",74,10,64,64.45,75.93,11.48
+S1_Missing_Latest_Year_2025,Jepang,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",75,102,-27,64.39,62.02,-2.37
+S1_Missing_Latest_Year_2025,China,7219,Stainless steel; flat-rolled products of width of 600mm or more,76,56,20,64.32,66.62,2.3
+S1_Missing_Latest_Year_2025,Korea Selatan,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",77,94,-17,64.21,62.75,-1.46
+S1_Missing_Latest_Year_2025,Jepang,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",78,100,-22,64.1,62.17,-1.93
+S1_Missing_Latest_Year_2025,Amerika Serikat,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",79,90,-11,64.06,63.11,-0.95
+S1_Missing_Latest_Year_2025,Korea Selatan,7403,"Copper; refined and copper alloys, unwrought",80,143,-63,63.96,54.53,-9.43
+S1_Missing_Latest_Year_2025,Amerika Serikat,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",81,103,-22,63.87,61.81,-2.06
+S1_Missing_Latest_Year_2025,Jepang,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,82,95,-13,63.85,62.5,-1.35
+S1_Missing_Latest_Year_2025,India,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",83,121,-38,63.83,59.23,-4.6
+S1_Missing_Latest_Year_2025,Korea Selatan,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",84,49,35,63.82,67.35,3.53
+S1_Missing_Latest_Year_2025,India,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",85,44,41,63.8,67.67,3.87
+S1_Missing_Latest_Year_2025,Jepang,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",86,60,26,63.79,66.16,2.37
+S1_Missing_Latest_Year_2025,Amerika Serikat,9403,"Furniture and parts thereof, n.e.c. in chapter 94",87,70,17,63.72,65.11,1.39
+S1_Missing_Latest_Year_2025,Korea Selatan,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",88,99,-11,63.63,62.18,-1.45
+S1_Missing_Latest_Year_2025,Korea Selatan,6109,"T-shirts, singlets and other vests; knitted or crocheted",89,106,-17,63.32,61.55,-1.77
+S1_Missing_Latest_Year_2025,India,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",90,110,-20,63.31,61.16,-2.15
+S1_Missing_Latest_Year_2025,China,4412,"Plywood, veneered panels and similar laminated wood",91,101,-10,63.28,62.13,-1.15
+S1_Missing_Latest_Year_2025,Amerika Serikat,1804,"Cocoa; butter, fat and oil",92,114,-22,63.24,60.31,-2.93
+S1_Missing_Latest_Year_2025,Jepang,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",93,46,47,63.13,67.51,4.38
+S1_Missing_Latest_Year_2025,Amerika Serikat,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",94,74,20,63.03,64.85,1.82
+S1_Missing_Latest_Year_2025,China,6109,"T-shirts, singlets and other vests; knitted or crocheted",95,105,-10,62.91,61.69,-1.22
+S1_Missing_Latest_Year_2025,China,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",96,107,-11,62.87,61.52,-1.35
+S1_Missing_Latest_Year_2025,Korea Selatan,2711,Petroleum gases and other gaseous hydrocarbons,97,59,38,62.8,66.17,3.37
+S1_Missing_Latest_Year_2025,Korea Selatan,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",98,113,-15,62.64,60.38,-2.26
+S1_Missing_Latest_Year_2025,China,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",99,66,33,62.6,65.36,2.76
+S1_Missing_Latest_Year_2025,Korea Selatan,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",100,68,32,62.53,65.3,2.77
+S1_Missing_Latest_Year_2025,China,7403,"Copper; refined and copper alloys, unwrought",101,124,-23,62.36,59.1,-3.26
+S1_Missing_Latest_Year_2025,Korea Selatan,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",102,112,-10,62.22,60.55,-1.67
+S1_Missing_Latest_Year_2025,Korea Selatan,2603,Copper ores and concentrates,103,41,62,62.08,67.7,5.62
+S1_Missing_Latest_Year_2025,Korea Selatan,4412,"Plywood, veneered panels and similar laminated wood",104,84,20,61.83,63.74,1.91
+S1_Missing_Latest_Year_2025,India,7601,Aluminium; unwrought,105,123,-18,61.79,59.15,-2.64
+S1_Missing_Latest_Year_2025,Korea Selatan,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",106,116,-10,61.72,60.09,-1.63
+S1_Missing_Latest_Year_2025,Korea Selatan,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",107,120,-13,61.58,59.4,-2.18
+S1_Missing_Latest_Year_2025,India,7202,Ferro-alloys,108,83,25,61.52,63.76,2.24
+S1_Missing_Latest_Year_2025,China,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",109,93,16,61.46,62.89,1.43
+S1_Missing_Latest_Year_2025,Jepang,4011,"New pneumatic tyres, of rubber",110,87,23,61.44,63.38,1.94
+S1_Missing_Latest_Year_2025,China,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",111,136,-25,61.14,57.02,-4.12
+S1_Missing_Latest_Year_2025,India,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",112,85,27,60.93,63.52,2.59
+S1_Missing_Latest_Year_2025,Amerika Serikat,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",113,126,-13,60.54,58.6,-1.94
+S1_Missing_Latest_Year_2025,Amerika Serikat,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",114,108,6,60.32,61.47,1.15
+S1_Missing_Latest_Year_2025,India,9403,"Furniture and parts thereof, n.e.c. in chapter 94",115,118,-3,60.24,59.63,-0.61
+S1_Missing_Latest_Year_2025,Korea Selatan,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",116,50,66,60.15,67.24,7.09
+S1_Missing_Latest_Year_2025,Jepang,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",117,89,28,60.02,63.23,3.21
+S1_Missing_Latest_Year_2025,Amerika Serikat,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,118,129,-11,59.92,58.02,-1.9
+S1_Missing_Latest_Year_2025,Jepang,1804,"Cocoa; butter, fat and oil",119,75,44,59.69,64.83,5.14
+S1_Missing_Latest_Year_2025,Jepang,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",120,134,-14,59.66,57.14,-2.52
+S1_Missing_Latest_Year_2025,China,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",121,104,17,59.65,61.74,2.09
+S1_Missing_Latest_Year_2025,Korea Selatan,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",122,96,26,59.6,62.43,2.83
+S1_Missing_Latest_Year_2025,Jepang,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",123,133,-10,59.53,57.58,-1.95
+S1_Missing_Latest_Year_2025,India,7219,Stainless steel; flat-rolled products of width of 600mm or more,124,25,99,59.51,70.22,10.71
+S1_Missing_Latest_Year_2025,Jepang,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",125,130,-5,59.32,57.74,-1.58
+S1_Missing_Latest_Year_2025,Jepang,9403,"Furniture and parts thereof, n.e.c. in chapter 94",126,117,9,59.26,60.05,0.79
+S1_Missing_Latest_Year_2025,Jepang,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",127,135,-8,59.19,57.07,-2.12
+S1_Missing_Latest_Year_2025,India,3102,"Fertilizers; mineral or chemical, nitrogenous",128,157,-29,59.06,48.95,-10.11
+S1_Missing_Latest_Year_2025,Korea Selatan,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",129,97,32,58.61,62.4,3.79
+S1_Missing_Latest_Year_2025,Jepang,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",130,140,-10,58.03,55.16,-2.87
+S1_Missing_Latest_Year_2025,India,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",131,111,20,58.03,60.74,2.71
+S1_Missing_Latest_Year_2025,India,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",132,138,-6,57.84,55.89,-1.95
+S1_Missing_Latest_Year_2025,Korea Selatan,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,133,139,-6,57.63,55.33,-2.3
+S1_Missing_Latest_Year_2025,India,4412,"Plywood, veneered panels and similar laminated wood",134,63,71,57.61,65.46,7.85
+S1_Missing_Latest_Year_2025,Korea Selatan,7219,Stainless steel; flat-rolled products of width of 600mm or more,135,131,4,57.17,57.67,0.5
+S1_Missing_Latest_Year_2025,Korea Selatan,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",136,122,14,56.91,59.19,2.28
+S1_Missing_Latest_Year_2025,Jepang,7601,Aluminium; unwrought,137,125,12,56.81,58.79,1.98
+S1_Missing_Latest_Year_2025,Korea Selatan,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",138,128,10,56.77,58.16,1.39
+S1_Missing_Latest_Year_2025,Jepang,6109,"T-shirts, singlets and other vests; knitted or crocheted",139,145,-6,56.74,54.16,-2.58
+S1_Missing_Latest_Year_2025,Korea Selatan,4011,"New pneumatic tyres, of rubber",140,142,-2,56.12,54.8,-1.32
+S1_Missing_Latest_Year_2025,Korea Selatan,1804,"Cocoa; butter, fat and oil",141,109,32,55.92,61.17,5.25
+S1_Missing_Latest_Year_2025,Amerika Serikat,7219,Stainless steel; flat-rolled products of width of 600mm or more,142,159,-17,55.65,47.78,-7.87
+S1_Missing_Latest_Year_2025,China,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",143,162,-19,55.04,45.0,-10.04
+S1_Missing_Latest_Year_2025,India,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",144,147,-3,54.99,53.8,-1.19
+S1_Missing_Latest_Year_2025,China,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",145,115,30,54.69,60.11,5.42
+S1_Missing_Latest_Year_2025,India,4011,"New pneumatic tyres, of rubber",146,151,-5,54.14,52.61,-1.53
+S1_Missing_Latest_Year_2025,China,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",147,144,3,53.64,54.49,0.85
+S1_Missing_Latest_Year_2025,Korea Selatan,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",148,92,56,53.51,62.9,9.39
+S1_Missing_Latest_Year_2025,China,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",149,148,1,53.05,53.47,0.42
+S1_Missing_Latest_Year_2025,China,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",150,146,4,52.98,54.01,1.03
+S1_Missing_Latest_Year_2025,Korea Selatan,3102,"Fertilizers; mineral or chemical, nitrogenous",151,127,24,52.91,58.52,5.61
+S1_Missing_Latest_Year_2025,China,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",152,155,-3,52.91,49.95,-2.96
+S1_Missing_Latest_Year_2025,Amerika Serikat,7202,Ferro-alloys,153,141,12,52.5,55.13,2.63
+S1_Missing_Latest_Year_2025,China,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",154,149,5,52.49,53.3,0.81
+S1_Missing_Latest_Year_2025,Korea Selatan,9403,"Furniture and parts thereof, n.e.c. in chapter 94",155,152,3,51.91,52.33,0.42
+S1_Missing_Latest_Year_2025,India,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",156,160,-4,51.76,47.28,-4.48
+S1_Missing_Latest_Year_2025,China,9403,"Furniture and parts thereof, n.e.c. in chapter 94",157,153,4,51.54,51.96,0.42
+S1_Missing_Latest_Year_2025,India,7403,"Copper; refined and copper alloys, unwrought",158,161,-3,50.57,46.42,-4.15
+S1_Missing_Latest_Year_2025,Korea Selatan,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",159,137,22,49.03,56.69,7.66
+S1_Missing_Latest_Year_2025,India,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",160,11,149,48.0,75.59,27.59
+S1_Missing_Latest_Year_2025,Amerika Serikat,3102,"Fertilizers; mineral or chemical, nitrogenous",161,156,5,47.94,49.6,1.66
+S1_Missing_Latest_Year_2025,Amerika Serikat,7403,"Copper; refined and copper alloys, unwrought",162,165,-3,46.76,43.82,-2.94
+S1_Missing_Latest_Year_2025,China,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",163,150,13,44.03,53.06,9.03
+S1_Missing_Latest_Year_2025,China,3102,"Fertilizers; mineral or chemical, nitrogenous",164,163,1,43.93,44.65,0.72
+S1_Missing_Latest_Year_2025,Amerika Serikat,7601,Aluminium; unwrought,165,7,158,43.75,76.3,32.55
+S1_Missing_Latest_Year_2025,China,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,166,158,8,43.5,48.89,5.39
+S1_Missing_Latest_Year_2025,Korea Selatan,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,167,164,3,42.73,44.19,1.46
+S1_Missing_Latest_Year_2025,India,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",168,154,14,40.2,50.54,10.34
+S1_Missing_Latest_Year_2025,India,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,169,166,3,39.15,42.74,3.59
+S1_Missing_Latest_Year_2025,Amerika Serikat,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",170,167,3,38.98,41.23,2.25
+S1_Missing_Latest_Year_2025,Amerika Serikat,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",171,172,-1,26.63,18.31,-8.32
+S1_Missing_Latest_Year_2025,Amerika Serikat,2711,Petroleum gases and other gaseous hydrocarbons,172,171,1,19.89,24.04,4.15
+S1_Missing_Latest_Year_2025,Amerika Serikat,2603,Copper ores and concentrates,173,173,0,15.43,17.33,1.9
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",1,1,0,90.95,90.95,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,7601,Aluminium; unwrought,2,2,0,87.44,87.44,0.0
+S2_Export_Value_Shock_Plus100Pct,China,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,3,3,0,85.84,85.84,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",4,4,0,84.1,84.1,0.0
+S2_Export_Value_Shock_Plus100Pct,India,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",5,5,0,78.9,78.9,0.0
+S2_Export_Value_Shock_Plus100Pct,China,2603,Copper ores and concentrates,6,6,0,77.46,77.46,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",7,8,-1,76.01,76.01,0.0
+S2_Export_Value_Shock_Plus100Pct,China,7202,Ferro-alloys,8,9,-1,75.55,75.55,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,2711,Petroleum gases and other gaseous hydrocarbons,9,10,-1,75.23,75.23,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",10,7,3,74.9,76.03,1.13
+S2_Export_Value_Shock_Plus100Pct,China,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,11,11,0,73.8,73.8,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",12,12,0,73.2,73.2,0.0
+S2_Export_Value_Shock_Plus100Pct,India,1804,"Cocoa; butter, fat and oil",13,13,0,72.6,72.6,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,7403,"Copper; refined and copper alloys, unwrought",14,14,0,72.01,72.01,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",15,15,0,71.67,71.67,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,7219,Stainless steel; flat-rolled products of width of 600mm or more,16,16,0,71.4,71.4,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,17,17,0,71.12,71.12,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,7202,Ferro-alloys,18,18,0,71.08,71.08,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,19,19,0,70.83,70.83,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,3102,"Fertilizers; mineral or chemical, nitrogenous",20,20,0,70.61,70.61,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",21,21,0,70.44,70.44,0.0
+S2_Export_Value_Shock_Plus100Pct,India,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,22,22,0,69.94,69.94,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",23,23,0,69.93,69.93,0.0
+S2_Export_Value_Shock_Plus100Pct,China,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",24,24,0,69.88,69.88,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",25,25,0,69.77,69.77,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",26,26,0,69.72,69.72,0.0
+S2_Export_Value_Shock_Plus100Pct,China,1804,"Cocoa; butter, fat and oil",27,27,0,69.42,69.42,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",28,28,0,69.2,69.2,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",29,29,0,69.06,69.06,0.0
+S2_Export_Value_Shock_Plus100Pct,India,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",30,30,0,68.22,68.22,0.0
+S2_Export_Value_Shock_Plus100Pct,China,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",31,31,0,68.11,68.11,0.0
+S2_Export_Value_Shock_Plus100Pct,China,7601,Aluminium; unwrought,32,32,0,68.11,68.11,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",33,33,0,68.1,68.1,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,4412,"Plywood, veneered panels and similar laminated wood",34,34,0,68.1,68.1,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",35,35,0,67.91,67.91,0.0
+S2_Export_Value_Shock_Plus100Pct,India,2603,Copper ores and concentrates,36,36,0,67.79,67.79,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",37,37,0,67.44,67.44,0.0
+S2_Export_Value_Shock_Plus100Pct,China,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",38,38,0,67.36,67.36,0.0
+S2_Export_Value_Shock_Plus100Pct,China,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",39,39,0,67.16,67.16,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",40,40,0,67.12,67.12,0.0
+S2_Export_Value_Shock_Plus100Pct,China,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",41,41,0,66.87,66.87,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,42,42,0,66.71,66.71,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",43,43,0,66.46,66.46,0.0
+S2_Export_Value_Shock_Plus100Pct,China,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",44,44,0,66.46,66.46,0.0
+S2_Export_Value_Shock_Plus100Pct,India,6109,"T-shirts, singlets and other vests; knitted or crocheted",45,45,0,66.45,66.45,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",46,46,0,66.35,66.35,0.0
+S2_Export_Value_Shock_Plus100Pct,India,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",47,47,0,66.19,66.19,0.0
+S2_Export_Value_Shock_Plus100Pct,China,2711,Petroleum gases and other gaseous hydrocarbons,48,48,0,66.17,66.17,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",49,49,0,66.16,66.16,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",50,50,0,65.95,65.95,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,51,51,0,65.93,65.93,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",52,52,0,65.86,65.86,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",53,53,0,65.83,65.83,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",54,54,0,65.77,65.77,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,7202,Ferro-alloys,55,55,0,65.77,65.77,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",56,56,0,65.72,65.72,0.0
+S2_Export_Value_Shock_Plus100Pct,China,4011,"New pneumatic tyres, of rubber",57,57,0,65.7,65.7,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",58,58,0,65.53,65.53,0.0
+S2_Export_Value_Shock_Plus100Pct,China,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",59,59,0,65.49,65.49,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",60,60,0,65.48,65.48,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",61,61,0,65.45,65.45,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,6109,"T-shirts, singlets and other vests; knitted or crocheted",62,62,0,65.4,65.4,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",63,63,0,65.32,65.32,0.0
+S2_Export_Value_Shock_Plus100Pct,India,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",64,64,0,65.22,65.22,0.0
+S2_Export_Value_Shock_Plus100Pct,India,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",65,65,0,65.16,65.16,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,2603,Copper ores and concentrates,66,66,0,65.09,65.09,0.0
+S2_Export_Value_Shock_Plus100Pct,India,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,67,67,0,65.05,65.05,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,4011,"New pneumatic tyres, of rubber",68,68,0,64.85,64.85,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",69,69,0,64.83,64.83,0.0
+S2_Export_Value_Shock_Plus100Pct,India,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",70,70,0,64.8,64.8,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",71,71,0,64.79,64.79,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,4412,"Plywood, veneered panels and similar laminated wood",72,72,0,64.57,64.57,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",73,73,0,64.52,64.52,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",74,74,0,64.45,64.45,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",75,75,0,64.39,64.39,0.0
+S2_Export_Value_Shock_Plus100Pct,China,7219,Stainless steel; flat-rolled products of width of 600mm or more,76,76,0,64.32,64.32,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",77,77,0,64.21,64.21,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",78,78,0,64.1,64.1,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",79,79,0,64.06,64.06,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,7403,"Copper; refined and copper alloys, unwrought",80,80,0,63.96,63.96,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",81,81,0,63.87,63.87,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,82,82,0,63.85,63.85,0.0
+S2_Export_Value_Shock_Plus100Pct,India,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",83,83,0,63.83,63.83,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",84,84,0,63.82,63.82,0.0
+S2_Export_Value_Shock_Plus100Pct,India,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",85,85,0,63.8,63.8,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",86,86,0,63.79,63.79,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,9403,"Furniture and parts thereof, n.e.c. in chapter 94",87,87,0,63.72,63.72,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",88,88,0,63.63,63.63,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,6109,"T-shirts, singlets and other vests; knitted or crocheted",89,89,0,63.32,63.32,0.0
+S2_Export_Value_Shock_Plus100Pct,India,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",90,90,0,63.31,63.31,0.0
+S2_Export_Value_Shock_Plus100Pct,China,4412,"Plywood, veneered panels and similar laminated wood",91,91,0,63.28,63.28,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,1804,"Cocoa; butter, fat and oil",92,92,0,63.24,63.24,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",93,93,0,63.13,63.13,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",94,94,0,63.03,63.03,0.0
+S2_Export_Value_Shock_Plus100Pct,China,6109,"T-shirts, singlets and other vests; knitted or crocheted",95,95,0,62.91,62.91,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",96,96,0,62.87,62.87,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,2711,Petroleum gases and other gaseous hydrocarbons,97,97,0,62.8,62.8,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",98,98,0,62.64,62.64,0.0
+S2_Export_Value_Shock_Plus100Pct,China,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",99,99,0,62.6,62.6,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",100,100,0,62.53,62.53,0.0
+S2_Export_Value_Shock_Plus100Pct,China,7403,"Copper; refined and copper alloys, unwrought",101,101,0,62.36,62.36,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",102,102,0,62.22,62.22,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,2603,Copper ores and concentrates,103,103,0,62.08,62.08,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,4412,"Plywood, veneered panels and similar laminated wood",104,104,0,61.83,61.83,0.0
+S2_Export_Value_Shock_Plus100Pct,India,7601,Aluminium; unwrought,105,105,0,61.79,61.79,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",106,106,0,61.72,61.72,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",107,107,0,61.58,61.58,0.0
+S2_Export_Value_Shock_Plus100Pct,India,7202,Ferro-alloys,108,108,0,61.52,61.52,0.0
+S2_Export_Value_Shock_Plus100Pct,China,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",109,109,0,61.46,61.46,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,4011,"New pneumatic tyres, of rubber",110,110,0,61.44,61.44,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",111,111,0,61.14,61.14,0.0
+S2_Export_Value_Shock_Plus100Pct,India,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",112,112,0,60.93,60.93,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",113,113,0,60.54,60.54,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",114,114,0,60.32,60.32,0.0
+S2_Export_Value_Shock_Plus100Pct,India,9403,"Furniture and parts thereof, n.e.c. in chapter 94",115,115,0,60.24,60.24,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",116,116,0,60.15,60.15,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",117,117,0,60.02,60.02,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,118,118,0,59.92,59.92,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,1804,"Cocoa; butter, fat and oil",119,119,0,59.69,59.69,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",120,120,0,59.66,59.66,0.0
+S2_Export_Value_Shock_Plus100Pct,China,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",121,121,0,59.65,59.65,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",122,122,0,59.6,59.6,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",123,123,0,59.53,59.53,0.0
+S2_Export_Value_Shock_Plus100Pct,India,7219,Stainless steel; flat-rolled products of width of 600mm or more,124,124,0,59.51,59.51,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",125,125,0,59.32,59.32,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,9403,"Furniture and parts thereof, n.e.c. in chapter 94",126,126,0,59.26,59.26,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",127,127,0,59.19,59.19,0.0
+S2_Export_Value_Shock_Plus100Pct,India,3102,"Fertilizers; mineral or chemical, nitrogenous",128,128,0,59.06,59.06,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",129,129,0,58.61,58.61,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",130,130,0,58.03,58.03,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",131,131,0,58.03,58.03,0.0
+S2_Export_Value_Shock_Plus100Pct,India,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",132,132,0,57.84,57.84,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,133,133,0,57.63,57.63,0.0
+S2_Export_Value_Shock_Plus100Pct,India,4412,"Plywood, veneered panels and similar laminated wood",134,134,0,57.61,57.61,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,7219,Stainless steel; flat-rolled products of width of 600mm or more,135,135,0,57.17,57.17,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",136,136,0,56.91,56.91,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,7601,Aluminium; unwrought,137,137,0,56.81,56.81,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",138,138,0,56.77,56.77,0.0
+S2_Export_Value_Shock_Plus100Pct,Jepang,6109,"T-shirts, singlets and other vests; knitted or crocheted",139,139,0,56.74,56.74,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,4011,"New pneumatic tyres, of rubber",140,140,0,56.12,56.12,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,1804,"Cocoa; butter, fat and oil",141,141,0,55.92,55.92,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,7219,Stainless steel; flat-rolled products of width of 600mm or more,142,142,0,55.65,55.65,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",143,143,0,55.04,55.04,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",144,144,0,54.99,54.99,0.0
+S2_Export_Value_Shock_Plus100Pct,China,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",145,145,0,54.69,54.69,0.0
+S2_Export_Value_Shock_Plus100Pct,India,4011,"New pneumatic tyres, of rubber",146,146,0,54.14,54.14,0.0
+S2_Export_Value_Shock_Plus100Pct,China,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",147,147,0,53.64,53.64,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",148,148,0,53.51,53.51,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",149,149,0,53.05,53.05,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",150,150,0,52.98,52.98,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,3102,"Fertilizers; mineral or chemical, nitrogenous",151,151,0,52.91,52.91,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",152,152,0,52.91,52.91,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,7202,Ferro-alloys,153,153,0,52.5,52.5,0.0
+S2_Export_Value_Shock_Plus100Pct,China,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",154,154,0,52.49,52.49,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,9403,"Furniture and parts thereof, n.e.c. in chapter 94",155,155,0,51.91,51.91,0.0
+S2_Export_Value_Shock_Plus100Pct,India,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",156,156,0,51.76,51.76,0.0
+S2_Export_Value_Shock_Plus100Pct,China,9403,"Furniture and parts thereof, n.e.c. in chapter 94",157,157,0,51.54,51.54,0.0
+S2_Export_Value_Shock_Plus100Pct,India,7403,"Copper; refined and copper alloys, unwrought",158,158,0,50.57,50.57,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",159,159,0,49.03,49.03,0.0
+S2_Export_Value_Shock_Plus100Pct,India,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",160,160,0,48.0,48.0,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,3102,"Fertilizers; mineral or chemical, nitrogenous",161,161,0,47.94,47.94,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,7403,"Copper; refined and copper alloys, unwrought",162,162,0,46.76,46.76,0.0
+S2_Export_Value_Shock_Plus100Pct,China,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",163,163,0,44.03,44.03,0.0
+S2_Export_Value_Shock_Plus100Pct,China,3102,"Fertilizers; mineral or chemical, nitrogenous",164,164,0,43.93,43.93,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,7601,Aluminium; unwrought,165,165,0,43.75,43.75,0.0
+S2_Export_Value_Shock_Plus100Pct,China,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,166,166,0,43.5,43.5,0.0
+S2_Export_Value_Shock_Plus100Pct,Korea Selatan,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,167,167,0,42.73,42.73,0.0
+S2_Export_Value_Shock_Plus100Pct,India,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",168,168,0,40.2,40.2,0.0
+S2_Export_Value_Shock_Plus100Pct,India,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,169,169,0,39.15,39.15,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",170,170,0,38.98,38.98,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",171,171,0,26.63,26.63,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,2711,Petroleum gases and other gaseous hydrocarbons,172,172,0,19.89,19.89,0.0
+S2_Export_Value_Shock_Plus100Pct,Amerika Serikat,2603,Copper ores and concentrates,173,173,0,15.43,15.43,0.0
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",1,1,0,90.95,94.36,3.41
+S3_Exclude_Consistency_Indicator,Korea Selatan,7601,Aluminium; unwrought,2,3,-1,87.44,89.85,2.41
+S3_Exclude_Consistency_Indicator,China,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,3,4,-1,85.84,88.49,2.65
+S3_Exclude_Consistency_Indicator,India,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",4,2,2,84.1,90.48,6.38
+S3_Exclude_Consistency_Indicator,India,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",5,5,0,78.9,87.82,8.92
+S3_Exclude_Consistency_Indicator,China,2603,Copper ores and concentrates,6,12,-6,77.46,73.5,-3.96
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",7,8,-1,76.01,79.08,3.07
+S3_Exclude_Consistency_Indicator,China,7202,Ferro-alloys,8,11,-3,75.55,75.66,0.11
+S3_Exclude_Consistency_Indicator,Jepang,2711,Petroleum gases and other gaseous hydrocarbons,9,15,-6,75.23,70.63,-4.6
+S3_Exclude_Consistency_Indicator,Jepang,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",10,23,-13,74.9,69.54,-5.36
+S3_Exclude_Consistency_Indicator,China,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,11,13,-2,73.8,72.06,-1.74
+S3_Exclude_Consistency_Indicator,Korea Selatan,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",12,6,6,73.2,80.04,6.84
+S3_Exclude_Consistency_Indicator,India,1804,"Cocoa; butter, fat and oil",13,18,-5,72.6,70.2,-2.4
+S3_Exclude_Consistency_Indicator,Jepang,7403,"Copper; refined and copper alloys, unwrought",14,9,5,72.01,78.99,6.98
+S3_Exclude_Consistency_Indicator,India,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",15,75,-60,71.67,64.4,-7.27
+S3_Exclude_Consistency_Indicator,Jepang,7219,Stainless steel; flat-rolled products of width of 600mm or more,16,7,9,71.4,79.89,8.49
+S3_Exclude_Consistency_Indicator,Jepang,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,17,42,-25,71.12,67.32,-3.8
+S3_Exclude_Consistency_Indicator,Korea Selatan,7202,Ferro-alloys,18,16,2,71.08,70.59,-0.49
+S3_Exclude_Consistency_Indicator,Amerika Serikat,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,19,30,-11,70.83,68.41,-2.42
+S3_Exclude_Consistency_Indicator,Jepang,3102,"Fertilizers; mineral or chemical, nitrogenous",20,10,10,70.61,78.69,8.08
+S3_Exclude_Consistency_Indicator,Amerika Serikat,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",21,37,-16,70.44,67.6,-2.84
+S3_Exclude_Consistency_Indicator,India,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,22,41,-19,69.94,67.43,-2.51
+S3_Exclude_Consistency_Indicator,Jepang,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",23,56,-33,69.93,65.63,-4.3
+S3_Exclude_Consistency_Indicator,China,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",24,26,-2,69.88,69.04,-0.84
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",25,27,-2,69.77,68.83,-0.94
+S3_Exclude_Consistency_Indicator,Jepang,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",26,73,-47,69.72,64.5,-5.22
+S3_Exclude_Consistency_Indicator,China,1804,"Cocoa; butter, fat and oil",27,29,-2,69.42,68.48,-0.94
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",28,52,-24,69.2,65.94,-3.26
+S3_Exclude_Consistency_Indicator,Jepang,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",29,81,-52,69.06,63.59,-5.47
+S3_Exclude_Consistency_Indicator,India,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",30,74,-44,68.22,64.42,-3.8
+S3_Exclude_Consistency_Indicator,China,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",31,33,-2,68.11,67.87,-0.24
+S3_Exclude_Consistency_Indicator,China,7601,Aluminium; unwrought,32,20,12,68.11,70.16,2.05
+S3_Exclude_Consistency_Indicator,Amerika Serikat,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",33,34,-1,68.1,67.84,-0.26
+S3_Exclude_Consistency_Indicator,Jepang,4412,"Plywood, veneered panels and similar laminated wood",34,77,-43,68.1,64.19,-3.91
+S3_Exclude_Consistency_Indicator,India,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",35,70,-35,67.91,64.59,-3.32
+S3_Exclude_Consistency_Indicator,India,2603,Copper ores and concentrates,36,50,-14,67.79,66.24,-1.55
+S3_Exclude_Consistency_Indicator,India,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",37,80,-43,67.44,63.82,-3.62
+S3_Exclude_Consistency_Indicator,China,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",38,36,2,67.36,67.7,0.34
+S3_Exclude_Consistency_Indicator,China,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",39,31,8,67.16,67.95,0.79
+S3_Exclude_Consistency_Indicator,Amerika Serikat,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",40,51,-11,67.12,66.07,-1.05
+S3_Exclude_Consistency_Indicator,China,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",41,46,-5,66.87,66.98,0.11
+S3_Exclude_Consistency_Indicator,Korea Selatan,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,42,38,4,66.71,67.58,0.87
+S3_Exclude_Consistency_Indicator,Amerika Serikat,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",43,61,-18,66.46,65.16,-1.3
+S3_Exclude_Consistency_Indicator,China,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",44,64,-20,66.46,64.86,-1.6
+S3_Exclude_Consistency_Indicator,India,6109,"T-shirts, singlets and other vests; knitted or crocheted",45,125,-80,66.45,58.87,-7.58
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",46,95,-49,66.35,62.44,-3.91
+S3_Exclude_Consistency_Indicator,India,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",47,28,19,66.19,68.6,2.41
+S3_Exclude_Consistency_Indicator,China,2711,Petroleum gases and other gaseous hydrocarbons,48,32,16,66.17,67.92,1.75
+S3_Exclude_Consistency_Indicator,Jepang,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",49,58,-9,66.16,65.48,-0.68
+S3_Exclude_Consistency_Indicator,Jepang,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",50,88,-38,65.95,62.75,-3.2
+S3_Exclude_Consistency_Indicator,Jepang,3823,Industrial monocarboxylic fatty acids; acid oils from refining; industrial fatty alcohols,51,91,-40,65.93,62.66,-3.27
+S3_Exclude_Consistency_Indicator,Korea Selatan,2905,"Acyclic alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives",52,94,-42,65.86,62.54,-3.32
+S3_Exclude_Consistency_Indicator,Jepang,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",53,53,0,65.83,65.84,0.01
+S3_Exclude_Consistency_Indicator,Jepang,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",54,92,-38,65.77,62.64,-3.13
+S3_Exclude_Consistency_Indicator,Jepang,7202,Ferro-alloys,55,93,-38,65.77,62.62,-3.15
+S3_Exclude_Consistency_Indicator,Korea Selatan,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",56,108,-52,65.72,60.96,-4.76
+S3_Exclude_Consistency_Indicator,China,4011,"New pneumatic tyres, of rubber",57,103,-46,65.7,61.39,-4.31
+S3_Exclude_Consistency_Indicator,Amerika Serikat,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",58,35,23,65.53,67.72,2.19
+S3_Exclude_Consistency_Indicator,China,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",59,63,-4,65.49,64.89,-0.6
+S3_Exclude_Consistency_Indicator,Amerika Serikat,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",60,72,-12,65.48,64.54,-0.94
+S3_Exclude_Consistency_Indicator,Korea Selatan,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",61,25,36,65.45,69.11,3.66
+S3_Exclude_Consistency_Indicator,Amerika Serikat,6109,"T-shirts, singlets and other vests; knitted or crocheted",62,69,-7,65.4,64.61,-0.79
+S3_Exclude_Consistency_Indicator,Jepang,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",63,83,-20,65.32,63.48,-1.84
+S3_Exclude_Consistency_Indicator,India,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",64,78,-14,65.22,64.16,-1.06
+S3_Exclude_Consistency_Indicator,India,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",65,17,48,65.16,70.44,5.28
+S3_Exclude_Consistency_Indicator,Jepang,2603,Copper ores and concentrates,66,44,22,65.09,67.12,2.03
+S3_Exclude_Consistency_Indicator,India,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,67,21,46,65.05,70.06,5.01
+S3_Exclude_Consistency_Indicator,Amerika Serikat,4011,"New pneumatic tyres, of rubber",68,57,11,64.85,65.59,0.74
+S3_Exclude_Consistency_Indicator,Amerika Serikat,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",69,24,45,64.83,69.27,4.44
+S3_Exclude_Consistency_Indicator,India,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",70,87,-17,64.8,62.8,-2.0
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",71,54,17,64.79,65.8,1.01
+S3_Exclude_Consistency_Indicator,Amerika Serikat,4412,"Plywood, veneered panels and similar laminated wood",72,62,10,64.57,65.15,0.58
+S3_Exclude_Consistency_Indicator,Jepang,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",73,19,54,64.52,70.17,5.65
+S3_Exclude_Consistency_Indicator,Korea Selatan,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",74,43,31,64.45,67.18,2.73
+S3_Exclude_Consistency_Indicator,Jepang,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",75,86,-11,64.39,63.1,-1.29
+S3_Exclude_Consistency_Indicator,China,7219,Stainless steel; flat-rolled products of width of 600mm or more,76,22,54,64.32,70.04,5.72
+S3_Exclude_Consistency_Indicator,Korea Selatan,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",77,102,-25,64.21,61.4,-2.81
+S3_Exclude_Consistency_Indicator,Jepang,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",78,89,-11,64.1,62.74,-1.36
+S3_Exclude_Consistency_Indicator,Amerika Serikat,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",79,40,39,64.06,67.48,3.42
+S3_Exclude_Consistency_Indicator,Korea Selatan,7403,"Copper; refined and copper alloys, unwrought",80,71,9,63.96,64.58,0.62
+S3_Exclude_Consistency_Indicator,Amerika Serikat,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",81,79,2,63.87,63.96,0.09
+S3_Exclude_Consistency_Indicator,Jepang,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,82,107,-25,63.85,61.04,-2.81
+S3_Exclude_Consistency_Indicator,India,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",83,49,34,63.83,66.5,2.67
+S3_Exclude_Consistency_Indicator,Korea Selatan,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",84,115,-31,63.82,60.29,-3.53
+S3_Exclude_Consistency_Indicator,India,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",85,84,1,63.8,63.25,-0.55
+S3_Exclude_Consistency_Indicator,Jepang,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",86,90,-4,63.79,62.68,-1.11
+S3_Exclude_Consistency_Indicator,Amerika Serikat,9403,"Furniture and parts thereof, n.e.c. in chapter 94",87,67,20,63.72,64.64,0.92
+S3_Exclude_Consistency_Indicator,Korea Selatan,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",88,101,-13,63.63,61.58,-2.05
+S3_Exclude_Consistency_Indicator,Korea Selatan,6109,"T-shirts, singlets and other vests; knitted or crocheted",89,106,-17,63.32,61.12,-2.2
+S3_Exclude_Consistency_Indicator,India,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",90,82,8,63.31,63.55,0.24
+S3_Exclude_Consistency_Indicator,China,4412,"Plywood, veneered panels and similar laminated wood",91,96,-5,63.28,62.24,-1.04
+S3_Exclude_Consistency_Indicator,Amerika Serikat,1804,"Cocoa; butter, fat and oil",92,39,53,63.24,67.54,4.3
+S3_Exclude_Consistency_Indicator,Jepang,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",93,110,-17,63.13,60.78,-2.35
+S3_Exclude_Consistency_Indicator,Amerika Serikat,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",94,66,28,63.03,64.73,1.7
+S3_Exclude_Consistency_Indicator,China,6109,"T-shirts, singlets and other vests; knitted or crocheted",95,119,-24,62.91,59.45,-3.46
+S3_Exclude_Consistency_Indicator,China,8544,"Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",96,134,-38,62.87,58.21,-4.66
+S3_Exclude_Consistency_Indicator,Korea Selatan,2711,Petroleum gases and other gaseous hydrocarbons,97,47,50,62.8,66.76,3.96
+S3_Exclude_Consistency_Indicator,Korea Selatan,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",98,98,0,62.64,61.71,-0.93
+S3_Exclude_Consistency_Indicator,China,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",99,14,85,62.6,71.2,8.6
+S3_Exclude_Consistency_Indicator,Korea Selatan,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",100,85,15,62.53,63.19,0.66
+S3_Exclude_Consistency_Indicator,China,7403,"Copper; refined and copper alloys, unwrought",101,60,41,62.36,65.17,2.81
+S3_Exclude_Consistency_Indicator,Korea Selatan,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",102,114,-12,62.22,60.3,-1.92
+S3_Exclude_Consistency_Indicator,Korea Selatan,2603,Copper ores and concentrates,103,45,58,62.08,66.99,4.91
+S3_Exclude_Consistency_Indicator,Korea Selatan,4412,"Plywood, veneered panels and similar laminated wood",104,100,4,61.83,61.61,-0.22
+S3_Exclude_Consistency_Indicator,India,7601,Aluminium; unwrought,105,113,-8,61.79,60.4,-1.39
+S3_Exclude_Consistency_Indicator,Korea Selatan,0901,"Coffee, whether or not roasted or decaffeinated; husks and skins; coffee substitutes containing coffee in any proportion",106,120,-14,61.72,59.36,-2.36
+S3_Exclude_Consistency_Indicator,Korea Selatan,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",107,68,39,61.58,64.61,3.03
+S3_Exclude_Consistency_Indicator,India,7202,Ferro-alloys,108,48,60,61.52,66.56,5.04
+S3_Exclude_Consistency_Indicator,China,6404,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials",109,104,5,61.46,61.18,-0.28
+S3_Exclude_Consistency_Indicator,Jepang,4011,"New pneumatic tyres, of rubber",110,111,-1,61.44,60.65,-0.79
+S3_Exclude_Consistency_Indicator,China,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",111,55,56,61.14,65.74,4.6
+S3_Exclude_Consistency_Indicator,India,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",112,59,53,60.93,65.26,4.33
+S3_Exclude_Consistency_Indicator,Amerika Serikat,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",113,105,8,60.54,61.14,0.6
+S3_Exclude_Consistency_Indicator,Amerika Serikat,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",114,116,-2,60.32,60.04,-0.28
+S3_Exclude_Consistency_Indicator,India,9403,"Furniture and parts thereof, n.e.c. in chapter 94",115,135,-20,60.24,57.5,-2.74
+S3_Exclude_Consistency_Indicator,Korea Selatan,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",116,65,51,60.15,64.74,4.59
+S3_Exclude_Consistency_Indicator,Jepang,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",117,129,-12,60.02,58.71,-1.31
+S3_Exclude_Consistency_Indicator,Amerika Serikat,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,118,128,-10,59.92,58.74,-1.18
+S3_Exclude_Consistency_Indicator,Jepang,1804,"Cocoa; butter, fat and oil",119,126,-7,59.69,58.85,-0.84
+S3_Exclude_Consistency_Indicator,Jepang,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",120,127,-7,59.66,58.84,-0.82
+S3_Exclude_Consistency_Indicator,China,6403,"Footwear; with outer soles of rubber, plastics, leather or composition leather and uppers of leather",121,99,22,59.65,61.66,2.01
+S3_Exclude_Consistency_Indicator,Korea Selatan,4001,"Natural rubber, balata, gutta-percha, guayule, chicle and similar gums; in primary forms or in plates, sheets or strip",122,117,5,59.6,60.02,0.42
+S3_Exclude_Consistency_Indicator,Jepang,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",123,133,-10,59.53,58.5,-1.03
+S3_Exclude_Consistency_Indicator,India,7219,Stainless steel; flat-rolled products of width of 600mm or more,124,97,27,59.51,61.96,2.45
+S3_Exclude_Consistency_Indicator,Jepang,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",125,123,2,59.32,59.12,-0.2
+S3_Exclude_Consistency_Indicator,Jepang,9403,"Furniture and parts thereof, n.e.c. in chapter 94",126,112,14,59.26,60.49,1.23
+S3_Exclude_Consistency_Indicator,Jepang,1511,"Palm oil and its fractions; whether or not refined, but not chemically modified",127,131,-4,59.19,58.56,-0.63
+S3_Exclude_Consistency_Indicator,India,3102,"Fertilizers; mineral or chemical, nitrogenous",128,76,52,59.06,64.33,5.27
+S3_Exclude_Consistency_Indicator,Korea Selatan,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",129,122,7,58.61,59.19,0.58
+S3_Exclude_Consistency_Indicator,Jepang,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",130,121,9,58.03,59.22,1.19
+S3_Exclude_Consistency_Indicator,India,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",131,151,-20,58.03,53.96,-4.07
+S3_Exclude_Consistency_Indicator,India,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",132,144,-12,57.84,54.98,-2.86
+S3_Exclude_Consistency_Indicator,Korea Selatan,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,133,143,-10,57.63,55.35,-2.28
+S3_Exclude_Consistency_Indicator,India,4412,"Plywood, veneered panels and similar laminated wood",134,147,-13,57.61,54.74,-2.87
+S3_Exclude_Consistency_Indicator,Korea Selatan,7219,Stainless steel; flat-rolled products of width of 600mm or more,135,118,17,57.17,59.68,2.51
+S3_Exclude_Consistency_Indicator,Korea Selatan,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",136,142,-6,56.91,55.36,-1.55
+S3_Exclude_Consistency_Indicator,Jepang,7601,Aluminium; unwrought,137,109,28,56.81,60.88,4.07
+S3_Exclude_Consistency_Indicator,Korea Selatan,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",138,124,14,56.77,58.88,2.11
+S3_Exclude_Consistency_Indicator,Jepang,6109,"T-shirts, singlets and other vests; knitted or crocheted",139,132,7,56.74,58.53,1.79
+S3_Exclude_Consistency_Indicator,Korea Selatan,4011,"New pneumatic tyres, of rubber",140,137,3,56.12,56.29,0.17
+S3_Exclude_Consistency_Indicator,Korea Selatan,1804,"Cocoa; butter, fat and oil",141,146,-5,55.92,54.86,-1.06
+S3_Exclude_Consistency_Indicator,Amerika Serikat,7219,Stainless steel; flat-rolled products of width of 600mm or more,142,136,6,55.65,56.87,1.22
+S3_Exclude_Consistency_Indicator,China,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",143,130,13,55.04,58.69,3.65
+S3_Exclude_Consistency_Indicator,India,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",144,139,5,54.99,55.76,0.77
+S3_Exclude_Consistency_Indicator,China,6203,"Suits, ensembles, jackets, blazers, trousers, bib and brace overalls, breeches and shorts (other than swimwear); men's or boys' (not knitted or crocheted)",145,141,4,54.69,55.38,0.69
+S3_Exclude_Consistency_Indicator,India,4011,"New pneumatic tyres, of rubber",146,157,-11,54.14,50.18,-3.96
+S3_Exclude_Consistency_Indicator,China,4802,"Uncoated paper and paperboard, used for writing, printing or other graphics, non perforated punch-cards and punch tape paper, in rolls or rectangular sheets, of any size, other than paper of heading 4801 or 4803; hand-made paper and paperboard",147,138,9,53.64,56.28,2.64
+S3_Exclude_Consistency_Indicator,Korea Selatan,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",148,154,-6,53.51,53.16,-0.35
+S3_Exclude_Consistency_Indicator,China,8517,"Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528",149,148,1,53.05,54.26,1.21
+S3_Exclude_Consistency_Indicator,China,8504,"Electric transformers, static converters (e.g. rectifiers) and inductors",150,149,1,52.98,54.1,1.12
+S3_Exclude_Consistency_Indicator,Korea Selatan,3102,"Fertilizers; mineral or chemical, nitrogenous",151,155,-4,52.91,52.04,-0.87
+S3_Exclude_Consistency_Indicator,China,8471,"Automatic data processing machines and units thereof, magnetic or optical readers, machines for transcribing data onto data media in coded form and machines for processing such data, not elsewhere specified or included",152,140,12,52.91,55.6,2.69
+S3_Exclude_Consistency_Indicator,Amerika Serikat,7202,Ferro-alloys,153,169,-16,52.5,36.67,-15.83
+S3_Exclude_Consistency_Indicator,China,8708,"Motor vehicles; parts and accessories, of heading no. 8701 to 8705",154,152,2,52.49,53.72,1.23
+S3_Exclude_Consistency_Indicator,Korea Selatan,9403,"Furniture and parts thereof, n.e.c. in chapter 94",155,150,5,51.91,54.09,2.18
+S3_Exclude_Consistency_Indicator,India,1513,"Coconut (copra), palm kernel or babassu oil and their fractions; whether or not refined but not chemically modified",156,145,11,51.76,54.92,3.16
+S3_Exclude_Consistency_Indicator,China,9403,"Furniture and parts thereof, n.e.c. in chapter 94",157,153,4,51.54,53.29,1.75
+S3_Exclude_Consistency_Indicator,India,7403,"Copper; refined and copper alloys, unwrought",158,156,2,50.57,51.15,0.58
+S3_Exclude_Consistency_Indicator,Korea Selatan,8541,"Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals",159,159,0,49.03,46.98,-2.05
+S3_Exclude_Consistency_Indicator,India,0306,"Crustaceans; in shell or not, live, fresh, chilled, frozen, dried, salted or in brine; smoked, cooked or not before or during smoking; in shell, steamed or boiled, whether or not chilled, frozen, dried, salted or in brine",160,161,-1,48.0,45.74,-2.26
+S3_Exclude_Consistency_Indicator,Amerika Serikat,3102,"Fertilizers; mineral or chemical, nitrogenous",161,158,3,47.94,47.87,-0.07
+S3_Exclude_Consistency_Indicator,Amerika Serikat,7403,"Copper; refined and copper alloys, unwrought",162,162,0,46.76,44.19,-2.57
+S3_Exclude_Consistency_Indicator,China,7113,"Jewellery articles and parts thereof, of precious metal or of metal clad with precious metal",163,163,0,44.03,43.3,-0.73
+S3_Exclude_Consistency_Indicator,China,3102,"Fertilizers; mineral or chemical, nitrogenous",164,167,-3,43.93,39.79,-4.14
+S3_Exclude_Consistency_Indicator,Amerika Serikat,7601,Aluminium; unwrought,165,164,1,43.75,43.05,-0.7
+S3_Exclude_Consistency_Indicator,China,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,166,160,6,43.5,46.47,2.97
+S3_Exclude_Consistency_Indicator,Korea Selatan,7501,Nickel mattes; nickel oxide sinters and other intermediate products of nickel metallurgy,167,165,2,42.73,41.86,-0.87
+S3_Exclude_Consistency_Indicator,India,8703,"Motor cars and other motor vehicles; principally designed for the transport of persons (other than those of heading no. 8702), including station wagons and racing cars",168,166,2,40.2,40.71,0.51
+S3_Exclude_Consistency_Indicator,India,1604,Prepared or preserved fish; caviar and caviar substitutes prepared from fish eggs,169,170,-1,39.15,33.5,-5.65
+S3_Exclude_Consistency_Indicator,Amerika Serikat,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",170,168,2,38.98,38.5,-0.48
+S3_Exclude_Consistency_Indicator,Amerika Serikat,4703,"Chemical wood pulp, soda or sulphate, other than dissolving grades",171,172,-1,26.63,18.83,-7.8
+S3_Exclude_Consistency_Indicator,Amerika Serikat,2711,Petroleum gases and other gaseous hydrocarbons,172,173,-1,19.89,12.87,-7.02
+S3_Exclude_Consistency_Indicator,Amerika Serikat,2603,Copper ores and concentrates,173,171,2,15.43,20.57,5.14

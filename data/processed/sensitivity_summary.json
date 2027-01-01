@@ -1,0 +1,88 @@
+[
+  {
+    "scenario_name": "S1_Missing_Latest_Year_2025",
+    "common_pairs": 173,
+    "spearman_rank_corr": 0.7575,
+    "top5_overlap": 4,
+    "top5_overlap_pct": 80.0,
+    "top10_overlap": 6,
+    "top10_overlap_pct": 60.0,
+    "mean_abs_rank_shift": 21.97,
+    "max_abs_rank_shift": 158,
+    "baseline_top5": [
+      "Amerika Serikat - 8541 (#1, 90.95)",
+      "Korea Selatan - 7601 (#2, 87.44)",
+      "China - 7501 (#3, 85.84)",
+      "India - 8541 (#4, 84.1)",
+      "India - 7113 (#5, 78.9)"
+    ],
+    "scenario_top5": [
+      "Amerika Serikat - 8541 (#1, 90.16)",
+      "China - 7501 (#2, 89.56)",
+      "Korea Selatan - 7601 (#3, 86.04)",
+      "India - 7113 (#4, 85.29)",
+      "China - 2603 (#5, 78.12)"
+    ],
+    "description": "Data tahun terakhir (2025) dihapus; analisis dijalankan pada periode 2020-2024."
+  },
+  {
+    "scenario_name": "S2_Export_Value_Shock_Plus100Pct",
+    "common_pairs": 173,
+    "spearman_rank_corr": 1.0,
+    "top5_overlap": 5,
+    "top5_overlap_pct": 100.0,
+    "top10_overlap": 10,
+    "top10_overlap_pct": 100.0,
+    "mean_abs_rank_shift": 0.03,
+    "max_abs_rank_shift": 3,
+    "baseline_top5": [
+      "Amerika Serikat - 8541 (#1, 90.95)",
+      "Korea Selatan - 7601 (#2, 87.44)",
+      "China - 7501 (#3, 85.84)",
+      "India - 8541 (#4, 84.1)",
+      "India - 7113 (#5, 78.9)"
+    ],
+    "scenario_top5": [
+      "Amerika Serikat - 8541 (#1, 90.95)",
+      "Korea Selatan - 7601 (#2, 87.44)",
+      "China - 7501 (#3, 85.84)",
+      "India - 8541 (#4, 84.1)",
+      "India - 7113 (#5, 78.9)"
+    ],
+    "description": "Nilai ekspor 2025 untuk Jepang - HS 7113 (baseline #10) dinaikkan +100% (2x lipat). Rank berubah: #10 -> #7 (skor 74.9 -> 76.03).",
+    "shocked_target": {
+      "partner": "Jepang",
+      "hs_code": "7113",
+      "baseline_rank": 10,
+      "scenario_rank": 7,
+      "baseline_score": 74.9,
+      "scenario_score": 76.03
+    }
+  },
+  {
+    "scenario_name": "S3_Exclude_Consistency_Indicator",
+    "common_pairs": 173,
+    "spearman_rank_corr": 0.8735,
+    "top5_overlap": 5,
+    "top5_overlap_pct": 100.0,
+    "top10_overlap": 6,
+    "top10_overlap_pct": 60.0,
+    "mean_abs_rank_shift": 17.47,
+    "max_abs_rank_shift": 85,
+    "baseline_top5": [
+      "Amerika Serikat - 8541 (#1, 90.95)",
+      "Korea Selatan - 7601 (#2, 87.44)",
+      "China - 7501 (#3, 85.84)",
+      "India - 8541 (#4, 84.1)",
+      "India - 7113 (#5, 78.9)"
+    ],
+    "scenario_top5": [
+      "Amerika Serikat - 8541 (#1, 94.36)",
+      "India - 8541 (#2, 90.48)",
+      "Korea Selatan - 7601 (#3, 89.85)",
+      "China - 7501 (#4, 88.49)",
+      "India - 7113 (#5, 87.82)"
+    ],
+    "description": "Indikator konsistensi pertumbuhan (bobot 25%) dihapus; bobot tersisa dinormalisasi ulang (Value 40%, Growth 40%, Completeness 20%)."
+  }
+]
