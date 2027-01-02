@@ -509,8 +509,8 @@ st.markdown(
     <div class="masthead">
         <h1 class="masthead-title">Indonesia Export Market Intelligence</h1>
         <p class="masthead-sub">
-            Pemetaan potensi pengembangan ekspor Indonesia pada 35 komoditas HS 4-digit di 5 negara partner utama
-            (China, Jepang, India, Amerika Serikat, Korea Selatan) berbasis data resmi UN Comtrade API.
+            Analisis ekspor dan impor Indonesia pada 35 komoditas HS 4-digit di 5 negara partner
+            (China, Jepang, India, Amerika Serikat, Korea Selatan), bersumber dari UN Comtrade API.
         </p>
     </div>
     """,
@@ -1041,9 +1041,9 @@ with tab3:
 # TAB 4: AI Trade Analyst Chatbot & Evaluasi Akurasi (Bagian 4)
 # ===========================================================================
 with tab4:
-    st.markdown('<div class="sec-title">AI Trade Analyst (Terhubung ke Database SQLite)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Tanya Jawab Analisis Perdagangan</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sec-note">Tanyakan alasan rekomendasi, perbandingan negara, risiko volatilitas, atau hasil uji konsistensi.</div>',
+        '<div class="sec-note">Pilih contoh pertanyaan atau ketik pertanyaan sendiri untuk mengecek angka ekspor, alasan peringkat, dan hasil uji skenario.</div>',
         unsafe_allow_html=True,
     )
 
