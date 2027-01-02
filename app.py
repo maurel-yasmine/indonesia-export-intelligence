@@ -309,6 +309,28 @@ st.markdown(
         padding: 0.12rem 0.45rem;
         border-radius: 4px;
     }
+    .qa-block {
+        background: #FFFFFF;
+        border: 1px solid #E2DFD8;
+        border-radius: 6px;
+        padding: 0.9rem 1.15rem;
+        margin-bottom: 0.7rem;
+    }
+    .qa-block.user-q {
+        background: #F4F6F9;
+        border-color: #DCE3EC;
+    }
+    .qa-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #1B365D;
+        margin-bottom: 0.3rem;
+    }
+    .qa-label.ans {
+        color: #0F766E;
+    }
     .ok-tag {
         display: inline-block;
         background: #DCFCE7;
@@ -1042,32 +1064,45 @@ with tab4:
     if "chat_messages" not in st.session_state:
         st.session_state["chat_messages"] = []
 
+    def render_qa_message(role: str, content: str, meta: str | None = None):
+        if role == "user":
+            st.markdown(
+                f'<div class="qa-block user-q">'
+                f'<div class="qa-label">Pertanyaan</div>'
+                f'<div>{content}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown('<div class="qa-label ans" style="margin-top:0.4rem;">Jawaban</div>', unsafe_allow_html=True)
+            st.markdown(content)
+            if meta:
+                st.caption(meta)
+            st.markdown('<hr style="border:none;border-top:1px solid #ECEAE4;margin:0.75rem 0;">', unsafe_allow_html=True)
+
     for msg in st.session_state["chat_messages"]:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
+        render_qa_message(msg["role"], msg["content"], msg.get("meta"))
 
     user_prompt = st.chat_input("Tanyakan analisis perdagangan Indonesia (2020 s.d. 2025)...")
     active_prompt = clicked_prompt or user_prompt
 
     if active_prompt:
         st.session_state["chat_messages"].append({"role": "user", "content": active_prompt})
-        with st.chat_message("user"):
-            st.markdown(active_prompt)
+        render_qa_message("user", active_prompt)
 
-        with st.chat_message("assistant"):
-            with st.spinner("Menganalisis data aktual SQLite..."):
-                res = ask_trade_analyst(
-                    question=active_prompt,
-                    chat_history=st.session_state["chat_messages"][:-1],
-                    api_key=custom_key or None,
-                )
-            st.markdown(res["answer"])
-            if res["mode"] == "llm_api":
-                st.caption(f"Model: `{res['model']}` · Terhubung ke tabel analitik SQLite")
-            else:
-                st.caption(f"Mode: `{res['mode']}`" + (f" · {res['error']}" if res["error"] else ""))
-
-        st.session_state["chat_messages"].append({"role": "assistant", "content": res["answer"]})
+        with st.spinner("Menganalisis data aktual SQLite..."):
+            res = ask_trade_analyst(
+                question=active_prompt,
+                chat_history=st.session_state["chat_messages"][:-1],
+                api_key=custom_key or None,
+            )
+        meta_txt = (
+            f"Model: {res['model']} (terhubung ke tabel analitik SQLite)"
+            if res["mode"] == "llm_api"
+            else f"Mode: {res['mode']}" + (f" | {res['error']}" if res["error"] else "")
+        )
+        render_qa_message("assistant", res["answer"], meta_txt)
+        st.session_state["chat_messages"].append({"role": "assistant", "content": res["answer"], "meta": meta_txt})
 
     st.divider()
     st.markdown('<div class="sec-title">Audit Akurasi: Jawaban AI vs Perhitungan Aktual</div>', unsafe_allow_html=True)
