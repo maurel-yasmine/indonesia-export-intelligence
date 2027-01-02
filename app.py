@@ -47,13 +47,6 @@ PARTNER_COLORS = {
     "Korea Selatan": "#7C6F64",
 }
 
-CLUSTER_ORDER_ID = [
-    "Klaster 1: Bintang Pertumbuhan Prioritas",
-    "Klaster 2: Pasar Mapan & Stabil",
-    "Klaster 3: Stagnan / Menurun",
-    "Klaster 4: Prioritas Rendah / Data Kurang Lengkap",
-]
-
 # Pemetaan lengkap Bahasa Indonesia untuk 35 komoditas HS 4-digit, sektor, dan klaster
 HS4_LABELS_ID: dict[str, str] = {
     "0306": "Udang dan Krustasea (Segar, Beku, maupun Olahan Ringan)",
@@ -107,11 +100,18 @@ SECTOR_LABELS_ID: dict[str, str] = {
 }
 
 CLUSTER_LABELS_ID: dict[str, str] = {
-    "Tier 1: Priority Growth Stars": "Klaster 1: Bintang Pertumbuhan Prioritas",
-    "Tier 2: Stable Mature Markets": "Klaster 2: Pasar Mapan & Stabil",
+    "Tier 1: Priority Growth Stars": "Klaster 1: Prioritas Utama",
+    "Tier 2: Stable Mature Markets": "Klaster 2: Mapan & Stabil",
     "Tier 3: Stagnant / Contracting": "Klaster 3: Stagnan / Menurun",
-    "Tier 4: Low Priority / Incomplete": "Klaster 4: Prioritas Rendah / Data Kurang Lengkap",
+    "Tier 4: Low Priority / Incomplete": "Klaster 4: Data Kurang Lengkap",
 }
+
+CLUSTER_ORDER_ID = [
+    "Klaster 1: Prioritas Utama",
+    "Klaster 2: Mapan & Stabil",
+    "Klaster 3: Stagnan / Menurun",
+    "Klaster 4: Data Kurang Lengkap",
+]
 
 SCENARIO_LABELS_ID: dict[str, str] = {
     "S1_Missing_Latest_Year_2025": "Skenario 1: Tanpa Data 2025",
@@ -120,16 +120,16 @@ SCENARIO_LABELS_ID: dict[str, str] = {
 }
 
 TIER_COLORS = {
-    "Klaster 1: Bintang Pertumbuhan Prioritas": NAVY,
-    "Klaster 2: Pasar Mapan & Stabil": TEAL,
+    "Klaster 1: Prioritas Utama": NAVY,
+    "Klaster 2: Mapan & Stabil": TEAL,
     "Klaster 3: Stagnan / Menurun": OCHRE,
-    "Klaster 4: Prioritas Rendah / Data Kurang Lengkap": "#9CA3AF",
+    "Klaster 4: Data Kurang Lengkap": "#9CA3AF",
 }
 
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     html, body, [class*="css"] {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -199,10 +199,10 @@ st.markdown(
         margin-bottom: 1.35rem;
     }
     .masthead-title {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 2.05rem;
-        font-weight: 600;
-        line-height: 1.15;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 1.95rem;
+        font-weight: 700;
+        line-height: 1.2;
         color: #14181F;
         margin: 0 0 0.35rem 0;
     }
@@ -262,29 +262,26 @@ st.markdown(
         margin: 0 0 0.75rem 0;
     }
 
-    /* Panel Prioritas Utama #1 */
+    /* Panel Prioritas Utama #1 (natural, satu keluarga font, tanpa garis tebal dekoratif) */
     .flagship-panel {
         background: #FFFFFF;
-        border: 1px solid #D5DCE6;
-        border-top: 3px solid #1B365D;
+        border: 1px solid #E2DFD8;
         border-radius: 6px;
-        padding: 1.15rem 1.35rem;
+        padding: 1.1rem 1.3rem;
         margin-bottom: 1.1rem;
     }
     .flagship-label {
-        font-size: 0.73rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-size: 0.78rem;
+        font-weight: 600;
         color: #1B365D;
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.2rem;
     }
     .flagship-headline {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.32rem;
-        font-weight: 600;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 1.15rem;
+        font-weight: 700;
         color: #14181F;
-        margin-bottom: 0.35rem;
+        margin-bottom: 0.4rem;
     }
     .flagship-body {
         font-size: 0.88rem;
@@ -663,8 +660,8 @@ with tab2:
         top1 = mart_filt.iloc[0]
         st.markdown(
             f'<div class="flagship-panel">'
-            f'<div class="flagship-label">Prioritas Utama · Peringkat #{int(top1["priority_rank"])} · {top1["klaster_id"]}</div>'
-            f'<div class="flagship-headline">{top1["partner"]}: HS {top1["hs_code"]} ({top1["sektor_id"]}) · Skor {top1["potential_score"]:.2f} / 100</div>'
+            f'<div class="flagship-label">Prioritas Utama (Peringkat #{int(top1["priority_rank"])}, {top1["klaster_id"]})</div>'
+            f'<div class="flagship-headline">{top1["partner"]}: HS {top1["hs_code"]} ({top1["sektor_id"]}) | Skor {top1["potential_score"]:.2f} / 100</div>'
             f'<div class="flagship-body">'
             f'<strong>Komoditas:</strong> {top1["produk_id"]}<br>'
             f'Total ekspor periode 2020 s.d. 2025 mencapai <strong>{fmt_usd(top1["total_export_usd"])}</strong> '
@@ -896,7 +893,20 @@ with tab3:
             category_orders={"klaster_id": CLUSTER_ORDER_ID},
             labels={"pca_1": "PC 1 (Skala & Kelengkapan)", "pca_2": "PC 2 (Pertumbuhan & Konsistensi)", "klaster_id": ""},
         )
-        fig_pca = style_plotly(fig_pca, height=390)
+        fig_pca = style_plotly(fig_pca, height=415)
+        fig_pca.update_layout(
+            margin=dict(l=12, r=12, t=12, b=72),
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.22,
+                xanchor="left",
+                x=0,
+                entrywidth=0.46,
+                entrywidthmode="fraction",
+                font=dict(size=11.5, color=MUTED),
+            ),
+        )
         st.plotly_chart(fig_pca, use_container_width=True)
 
     with col_ml2:
