@@ -257,14 +257,34 @@ def ask_trade_analyst(
     messages.append({"role": "user", "content": question})
 
     try:
-        client = OpenAI(api_key=cfg["api_key"], base_url=cfg["base_url"], timeout=45.0)
+        client = OpenAI(api_key=cfg["api_key"], base_url=cfg["base_url"], timeout=60.0)
         resp = client.chat.completions.create(
             model=cfg["model"],
             messages=messages,
             temperature=0.1,
-            max_tokens=1400,
+            max_tokens=4096,
         )
-        answer = _sanitize_no_dashes((resp.choices[0].message.content or "").strip())
+        raw_content = (resp.choices[0].message.content or "").strip()
+        if not raw_content:
+            # Retry once with higher token budget if reasoning model exhausted tokens before final content
+            resp2 = client.chat.completions.create(
+                model=cfg["model"],
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT + "\n\nCONTEXT DATA:\n" + context},
+                    {"role": "user", "content": question + " (Jawab langsung dan ringkas.)"},
+                ],
+                temperature=0.1,
+                max_tokens=6000,
+            )
+            raw_content = (resp2.choices[0].message.content or "").strip()
+        if not raw_content:
+            return {
+                "answer": _sanitize_no_dashes(_deterministic_fallback(question, db_path=db_path)),
+                "mode": "local_fallback_empty_llm",
+                "model": cfg["model"],
+                "error": "Model mengembalikan respons kosong; menampilkan data aktual SQLite.",
+            }
+        answer = _sanitize_no_dashes(raw_content)
         return {
             "answer": answer,
             "mode": "llm_api",
