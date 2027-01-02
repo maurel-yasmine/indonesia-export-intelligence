@@ -1004,6 +1004,44 @@ with tab3:
                 st.metric("Kesamaan Top 5", f"{s['top5_overlap']} / 5 ({s['top5_overlap_pct']}%)")
                 st.caption(s["description"])
 
+        # Grafik batang perbandingan stabilitas 3 skenario (serasi dengan Slide 9)
+        sens_chart_rows = []
+        for s in sens_summary:
+            lbl = SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"])
+            sens_chart_rows.append(
+                {
+                    "Skenario": lbl,
+                    "Metrik": "Korelasi Spearman (% skala 0 sampai 100)",
+                    "Nilai": round(s["spearman_rank_corr"] * 100, 1),
+                    "Label": f"{s['spearman_rank_corr']:.2f}",
+                }
+            )
+            sens_chart_rows.append(
+                {
+                    "Skenario": lbl,
+                    "Metrik": "Kesamaan Top 5 (%)",
+                    "Nilai": float(s["top5_overlap_pct"]),
+                    "Label": f"{s['top5_overlap']}/5",
+                }
+            )
+        fig_sens = px.bar(
+            pd.DataFrame(sens_chart_rows),
+            x="Skenario",
+            y="Nilai",
+            color="Metrik",
+            text="Label",
+            barmode="group",
+            color_discrete_map={
+                "Korelasi Spearman (% skala 0 sampai 100)": NAVY,
+                "Kesamaan Top 5 (%)": TEAL,
+            },
+            labels={"Skenario": "", "Nilai": "Tingkat Stabilitas (%)", "Metrik": ""},
+        )
+        fig_sens.update_traces(textposition="outside", textfont=dict(size=12))
+        fig_sens = style_plotly(fig_sens, height=330)
+        fig_sens.update_yaxes(range=[0, 118])
+        st.plotly_chart(fig_sens, use_container_width=True)
+
         scen_map = {
             SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"]): s["scenario_name"]
             for s in sens_summary
