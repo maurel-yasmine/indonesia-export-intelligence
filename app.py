@@ -309,27 +309,25 @@ st.markdown(
         padding: 0.12rem 0.45rem;
         border-radius: 4px;
     }
-    .qa-block {
-        background: #FFFFFF;
-        border: 1px solid #E2DFD8;
-        border-radius: 6px;
-        padding: 0.9rem 1.15rem;
-        margin-bottom: 0.7rem;
-    }
-    .qa-block.user-q {
+    .qa-pair-q {
         background: #F4F6F9;
-        border-color: #DCE3EC;
+        border: 1px solid #DCE3EC;
+        border-radius: 6px 6px 0 0;
+        padding: 0.75rem 1.1rem;
+        font-size: 0.92rem;
+        color: #14181F;
     }
-    .qa-label {
-        font-size: 0.74rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+    .qa-tag {
+        font-size: 0.78rem;
+        font-weight: 600;
         color: #1B365D;
-        margin-bottom: 0.3rem;
+        margin-bottom: 0.2rem;
     }
-    .qa-label.ans {
+    .qa-tag-ans {
+        font-size: 0.78rem;
+        font-weight: 600;
         color: #0F766E;
+        margin-bottom: 0.35rem;
     }
     .ok-tag {
         display: inline-block;
@@ -1064,45 +1062,46 @@ with tab4:
     if "chat_messages" not in st.session_state:
         st.session_state["chat_messages"] = []
 
-    def render_qa_message(role: str, content: str, meta: str | None = None):
-        if role == "user":
-            st.markdown(
-                f'<div class="qa-block user-q">'
-                f'<div class="qa-label">Pertanyaan</div>'
-                f'<div>{content}</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown('<div class="qa-label ans" style="margin-top:0.4rem;">Jawaban</div>', unsafe_allow_html=True)
-            st.markdown(content)
-            if meta:
-                st.caption(meta)
-            st.markdown('<hr style="border:none;border-top:1px solid #ECEAE4;margin:0.75rem 0;">', unsafe_allow_html=True)
-
-    for msg in st.session_state["chat_messages"]:
-        render_qa_message(msg["role"], msg["content"], msg.get("meta"))
+    # Render conversation history ABOVE the input box so the flow reads naturally top-to-bottom
+    chat_container = st.container()
 
     user_prompt = st.chat_input("Tanyakan analisis perdagangan Indonesia (2020 s.d. 2025)...")
     active_prompt = clicked_prompt or user_prompt
 
     if active_prompt:
-        st.session_state["chat_messages"].append({"role": "user", "content": active_prompt})
-        render_qa_message("user", active_prompt)
-
         with st.spinner("Menganalisis data aktual SQLite..."):
             res = ask_trade_analyst(
                 question=active_prompt,
-                chat_history=st.session_state["chat_messages"][:-1],
+                chat_history=st.session_state["chat_messages"],
                 api_key=custom_key or None,
             )
         meta_txt = (
-            f"Model: {res['model']} (terhubung ke tabel analitik SQLite)"
+            f"Sumber: {res['model']} (berdasarkan tabel analitik SQLite)"
             if res["mode"] == "llm_api"
             else f"Mode: {res['mode']}" + (f" | {res['error']}" if res["error"] else "")
         )
-        render_qa_message("assistant", res["answer"], meta_txt)
+        st.session_state["chat_messages"].append({"role": "user", "content": active_prompt})
         st.session_state["chat_messages"].append({"role": "assistant", "content": res["answer"], "meta": meta_txt})
+
+    with chat_container:
+        msgs = st.session_state["chat_messages"]
+        for i in range(0, len(msgs), 2):
+            q_msg = msgs[i]
+            a_msg = msgs[i + 1] if i + 1 < len(msgs) else None
+            st.markdown(
+                f'<div class="qa-pair-q">'
+                f'<div class="qa-tag">Pertanyaan</div>'
+                f'<div>{q_msg["content"]}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+            if a_msg:
+                with st.container(border=True):
+                    st.markdown('<div class="qa-tag-ans">Jawaban</div>', unsafe_allow_html=True)
+                    st.markdown(a_msg["content"])
+                    if a_msg.get("meta"):
+                        st.caption(a_msg["meta"])
+            st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
 
     st.divider()
     st.markdown('<div class="sec-title">Audit Akurasi: Jawaban AI vs Perhitungan Aktual</div>', unsafe_allow_html=True)
