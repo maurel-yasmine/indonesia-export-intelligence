@@ -39,6 +39,21 @@ STEEL = "#3B6998"
 
 CHART_PALETTE = [NAVY, TEAL, OCHRE, STEEL, "#7C6F64"]
 
+PARTNER_COLORS = {
+    "China": NAVY,
+    "India": OCHRE,
+    "Jepang": TEAL,
+    "Amerika Serikat": STEEL,
+    "Korea Selatan": "#7C6F64",
+}
+
+CLUSTER_ORDER_ID = [
+    "Klaster 1: Bintang Pertumbuhan Prioritas",
+    "Klaster 2: Pasar Mapan & Stabil",
+    "Klaster 3: Stagnan / Menurun",
+    "Klaster 4: Prioritas Rendah / Data Kurang Lengkap",
+]
+
 # Pemetaan lengkap Bahasa Indonesia untuk 35 komoditas HS 4-digit, sektor, dan klaster
 HS4_LABELS_ID: dict[str, str] = {
     "0306": "Udang dan Krustasea (Segar, Beku, maupun Olahan Ringan)",
@@ -67,7 +82,7 @@ HS4_LABELS_ID: dict[str, str] = {
     "7219": "Baja Nirkarat Canai Datar (Lebar >= 600 mm)",
     "7403": "Tembaga Murni dan Paduan Tembaga Tidak Ditempa",
     "7501": "Nickel Matte, Sinter Oksida Nikel, dan Produk Antara Nikel",
-    "7601": "Aluminium Tidak Ditempa (Unwrought Aluminium)",
+    "7601": "Aluminium Tidak Ditempa",
     "8471": "Mesin Pengolah Data Otomatis (Komputer dan Unitnya)",
     "8504": "Transformator Listrik, Konverter Statis, dan Induktor",
     "8517": "Perangkat Telepon dan Peralatan Komunikasi",
@@ -99,9 +114,9 @@ CLUSTER_LABELS_ID: dict[str, str] = {
 }
 
 SCENARIO_LABELS_ID: dict[str, str] = {
-    "S1_Missing_Latest_Year_2025": "Skenario 1: Data Tahun 2025 Dihapus",
-    "S2_Export_Value_Shock_Plus100Pct": "Skenario 2: Ekspor 2025 Jepang HS 7113 Naik +100%",
-    "S3_Exclude_Consistency_Indicator": "Skenario 3: Indikator Konsistensi Dihapus",
+    "S1_Missing_Latest_Year_2025": "Skenario 1: Tanpa Data 2025",
+    "S2_Export_Value_Shock_Plus100Pct": "Skenario 2: Lonjakan Ekspor +100%",
+    "S3_Exclude_Consistency_Indicator": "Skenario 3: Tanpa Konsistensi",
 }
 
 TIER_COLORS = {
@@ -198,12 +213,13 @@ st.markdown(
         line-height: 1.45;
     }
 
-    /* Kartu KPI */
+    /* Kartu KPI seragam tingginya */
     [data-testid="stMetric"] {
         background: #FFFFFF;
         border: 1px solid #E2DFD8;
         border-radius: 6px;
         padding: 0.9rem 1.05rem;
+        min-height: 112px;
     }
     [data-testid="stMetricLabel"] {
         font-size: 0.78rem !important;
@@ -513,7 +529,7 @@ with tab1:
     )
     if len(yr_exp) >= 2 and yr_exp.iloc[-2] > 0:
         yoy_latest = (yr_exp.iloc[-1] - yr_exp.iloc[-2]) / yr_exp.iloc[-2] * 100
-        yoy_label = f"{yr_exp.index[-2]} ke {yr_exp.index[-1]}"
+        yoy_label = f"YoY {yr_exp.index[-1]}"
     else:
         yoy_latest, yoy_label = 0.0, "N/A"
 
@@ -521,7 +537,7 @@ with tab1:
     c1.metric("Total Ekspor", fmt_usd(total_exp))
     c2.metric("Total Impor", fmt_usd(total_imp))
     c3.metric("Neraca Perdagangan", fmt_usd(trade_bal), delta="Surplus" if trade_bal >= 0 else "Defisit")
-    c4.metric(f"Pertumbuhan Ekspor ({yoy_label})", f"{yoy_latest:+.1f}%")
+    c4.metric(f"Pertumbuhan {yoy_label}", f"{yoy_latest:+.1f}%")
 
     st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
     col_left, col_right = st.columns([1.25, 1], gap="large")
@@ -542,7 +558,7 @@ with tab1:
             color="partner",
             markers=True,
             labels={"year": "", "usd_bn": "USD Miliar", "partner": ""},
-            color_discrete_sequence=CHART_PALETTE,
+            color_discrete_map=PARTNER_COLORS,
         )
         fig_trend.update_traces(line=dict(width=2.3), marker=dict(size=6))
         fig_trend = style_plotly(fig_trend, height=350)
@@ -603,7 +619,7 @@ with tab1:
             color="partner",
             barmode="group",
             labels={"year": "", "usd_m": "USD Juta", "partner": ""},
-            color_discrete_sequence=CHART_PALETTE,
+            color_discrete_map=PARTNER_COLORS,
         )
         fig_hs = style_plotly(fig_hs, height=310)
         fig_hs.update_xaxes(dtick=1)
@@ -780,6 +796,18 @@ with tab2:
                 ].head(10),
                 use_container_width=True,
                 hide_index=True,
+                column_config={
+                    "priority_rank": st.column_config.NumberColumn("Peringkat", format="#%d"),
+                    "partner": "Negara",
+                    "hs_code": "HS4",
+                    "produk_id": st.column_config.TextColumn("Komoditas", width="medium"),
+                    "sektor_id": "Sektor",
+                    "total_export_usd": st.column_config.NumberColumn("Total Ekspor (USD)", format="$%,.0f"),
+                    "cagr_pct": st.column_config.NumberColumn("CAGR (%)", format="%.1f%%"),
+                    "consistency_index": st.column_config.NumberColumn("Konsistensi", format="%.2f"),
+                    "completeness_ratio": st.column_config.NumberColumn("Kelengkapan", format="%.2f"),
+                    "potential_score": st.column_config.NumberColumn("Skor", format="%.2f"),
+                },
             )
 
     with st.expander("Tabel Lengkap Skor Potensi (173 Pasangan Produk dan Negara)"):
@@ -793,6 +821,20 @@ with tab2:
             ],
             use_container_width=True,
             hide_index=True,
+            column_config={
+                "priority_rank": st.column_config.NumberColumn("Peringkat", format="#%d"),
+                "partner": "Negara",
+                "hs_code": "HS4",
+                "produk_id": st.column_config.TextColumn("Komoditas", width="medium"),
+                "sektor_id": "Sektor",
+                "total_export_usd": st.column_config.NumberColumn("Total Ekspor (USD)", format="$%,.0f"),
+                "latest_export_usd": st.column_config.NumberColumn("Ekspor 2025 (USD)", format="$%,.0f"),
+                "cagr_pct": st.column_config.NumberColumn("CAGR (%)", format="%.1f%%"),
+                "consistency_index": st.column_config.NumberColumn("Konsistensi", format="%.2f"),
+                "completeness_ratio": st.column_config.NumberColumn("Kelengkapan", format="%.2f"),
+                "potential_score": st.column_config.NumberColumn("Skor", format="%.2f"),
+                "klaster_id": "Klaster ML",
+            },
         )
 
 # ===========================================================================
@@ -851,6 +893,7 @@ with tab3:
                 "pca_2": False,
             },
             color_discrete_map=TIER_COLORS,
+            category_orders={"klaster_id": CLUSTER_ORDER_ID},
             labels={"pca_1": "PC 1 (Skala & Kelengkapan)", "pca_2": "PC 2 (Pertumbuhan & Konsistensi)", "klaster_id": ""},
         )
         fig_pca = style_plotly(fig_pca, height=390)
@@ -877,7 +920,7 @@ with tab3:
             fig_k.update_layout(
                 xaxis=dict(title="k", dtick=1),
                 yaxis=dict(title="Inertia"),
-                yaxis2=dict(title="Silhouette", overlaying="y", side="right", showgrid=False),
+                yaxis2=dict(title="Silhouette", overlaying="y", side="right", showgrid=False, tickformat=".2f"),
             )
             st.plotly_chart(fig_k, use_container_width=True)
 
@@ -915,7 +958,7 @@ with tab3:
     )
 
     st.divider()
-    st.markdown('<div class="sec-title">Evaluasi Konsistensi Hasil Analisis: 3 Skenario (Bagian 2C)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Evaluasi Konsistensi Hasil Analisis (3 Skenario)</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="sec-note">Menguji keandalan rekomendasi terhadap hilangnya data 2025, lonjakan ekspor +100%, dan penghapusan indikator konsistensi.</div>',
         unsafe_allow_html=True,
@@ -951,6 +994,17 @@ with tab3:
             ].head(15),
             use_container_width=True,
             hide_index=True,
+            column_config={
+                "partner": "Negara",
+                "hs_code": "HS4",
+                "produk_id": st.column_config.TextColumn("Komoditas", width="medium"),
+                "baseline_rank": st.column_config.NumberColumn("Peringkat Awal", format="#%d"),
+                "scenario_rank": st.column_config.NumberColumn("Peringkat Skenario", format="#%d"),
+                "rank_change": st.column_config.NumberColumn("Perubahan Rank", format="%+d"),
+                "baseline_score": st.column_config.NumberColumn("Skor Awal", format="%.2f"),
+                "scenario_score": st.column_config.NumberColumn("Skor Skenario", format="%.2f"),
+                "score_diff": st.column_config.NumberColumn("Selisih Skor", format="%+.2f"),
+            },
         )
 
 # ===========================================================================
@@ -964,10 +1018,10 @@ with tab4:
     )
 
     sample_qs = [
-        "Mengapa Amerika Serikat HS 8541 menjadi rekomendasi peringkat 1?",
-        "Apa risiko pada rekomendasi India HS 7113 dan alternatifnya yang lebih stabil?",
-        "Bandingkan kinerja ekspor Indonesia ke China vs Jepang di dataset ini.",
-        "Apa dampak jika data tahun 2025 dihapus pada hasil rekomendasi?",
+        "Mengapa Amerika Serikat HS 8541 menjadi peringkat 1?",
+        "Apa risiko India HS 7113 dan alternatif yang lebih stabil?",
+        "Bandingkan kinerja ekspor Indonesia ke China vs Jepang.",
+        "Apa dampak jika data tahun 2025 dihapus dari analisis?",
     ]
     q_cols = st.columns(2)
     clicked_prompt = None
@@ -1024,7 +1078,7 @@ with tab4:
 # TAB 5: Audit Data Engineering & Logs (Bagian 1)
 # ===========================================================================
 with tab5:
-    st.markdown('<div class="sec-title">Audit Pipeline Akuisisi Data & Idempotensi (Bagian 1)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Audit Pipeline Akuisisi Data & Idempotensi</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="sec-note">Rekam jejak eksekusi UN Comtrade API, penanganan kegagalan parsial, dan 9 kolom wajib data mentah.</div>',
         unsafe_allow_html=True,
@@ -1036,7 +1090,7 @@ with tab5:
     l4.metric("Rata-rata Latensi", f"{logs_df['duration_ms'].mean():,.0f} ms" if len(logs_df) else "0 ms")
 
     st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
-    st.markdown('<div class="sec-title">Riwayat Log Akuisisi (`acquisition_logs`)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Riwayat Log Akuisisi (Tabel acquisition_logs)</div>', unsafe_allow_html=True)
     st.dataframe(
         logs_df[
             [
@@ -1047,9 +1101,21 @@ with tab5:
         ],
         use_container_width=True,
         hide_index=True,
+        column_config={
+            "run_id": "ID Eksekusi",
+            "partner": "Negara",
+            "year": st.column_config.NumberColumn("Tahun", format="%d"),
+            "status": "Status",
+            "records_fetched": st.column_config.NumberColumn("Diambil", format="%d"),
+            "records_upserted": st.column_config.NumberColumn("Tersimpan", format="%d"),
+            "http_status": st.column_config.NumberColumn("HTTP", format="%d"),
+            "attempts": st.column_config.NumberColumn("Percobaan", format="%d"),
+            "duration_ms": st.column_config.NumberColumn("Durasi (ms)", format="%,d"),
+            "executed_at": "Waktu Eksekusi (UTC)",
+        },
     )
 
-    st.markdown('<div class="sec-title">Cuplikan Data Mentah (`raw_trade_data`, 9 Kolom Wajib)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Cuplikan Data Mentah (Tabel raw_trade_data, 9 Kolom Wajib)</div>', unsafe_allow_html=True)
     st.dataframe(
         raw_df[
             [
@@ -1059,4 +1125,15 @@ with tab5:
         ].head(50),
         use_container_width=True,
         hide_index=True,
+        column_config={
+            "reporter": "Reporter",
+            "partner": "Partner",
+            "hs_code": "HS4",
+            "produk_label": st.column_config.TextColumn("Label Komoditas (UN Comtrade)", width="medium"),
+            "year": st.column_config.NumberColumn("Tahun", format="%d"),
+            "trade_flow": "Aliran",
+            "trade_value": st.column_config.NumberColumn("Nilai (USD)", format="$%,.0f"),
+            "source": "Sumber",
+            "retrieved_at": "Waktu Ambil (UTC)",
+        },
     )
