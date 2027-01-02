@@ -184,6 +184,7 @@ ATURAN KETAT:
 4. Jika ada risiko/catatan (misalnya volatilitas tinggi atau penurunan tahun 2025 seperti India HS 7113, atau ketergantungan lonjakan 2025 seperti India HS 8541), sampaikan secara objektif.
 5. Jika pertanyaan di luar cakupan dataset (misalnya negara di luar 5 partner atau data tarif/kebijakan yang tidak ada di context), nyatakan dengan jujur bahwa informasi tersebut tidak tersedia di dataset.
 6. DILARANG menggunakan tanda baca em-dash atau en-dash dalam jawaban. Gunakan tanda koma, titik, titik dua, tanda kurung, atau kata penghubung bahasa Indonesia yang natural.
+7. DILARANG menggunakan heading markdown besar (#, ##, atau ###) dalam jawaban. Tulis langsung dengan paragraf singkat yang natural atau poin ringkas dengan huruf tebal secukupnya agar rapi dibaca seperti catatan analis manusia.
 """
 
 
@@ -218,10 +219,11 @@ def _deterministic_fallback(question: str, db_path: Path = DB_PATH) -> str:
 
 
 def _sanitize_no_dashes(text: str) -> str:
-    """Ensure LLM responses never contain em-dashes, en-dashes, or double-hyphen dashes."""
+    """Clean em/en-dashes and downgrade oversized markdown headings (#/##/###) into clean bold lines."""
     text = text.replace(" — ", ", ").replace("—", ", ")
     text = text.replace(" – ", " s.d. ").replace("–", " s.d. ")
     text = text.replace(" -- ", ", ").replace("--", "-")
+    text = re.sub(r"(?m)^#{1,4}\s+(.+?)\s*$", r"**\1**", text)
     return text
 
 
