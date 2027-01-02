@@ -1,8 +1,7 @@
 """
-Indonesia Export Market Intelligence (2020-2025): Bagian 3 & 4.
+Indonesia Export Market Intelligence (Bagian 3 & 4).
 
-Editorial policy-grade analytical dashboard for Pusat SK IKAD, BSKLN,
-Kementerian Luar Negeri Republik Indonesia.
+Dashboard analitis untuk Pusat SK IKAD, BSKLN, Kementerian Luar Negeri RI.
 """
 
 from __future__ import annotations
@@ -11,7 +10,6 @@ import json
 import sqlite3
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -22,10 +20,10 @@ from src.config import DATA_PROCESSED_DIR, DB_PATH, YEARS
 from src.etl_scoring import compute_export_potential
 
 # ---------------------------------------------------------------------------
-# Page Config & Editorial Design System (Warm Paper + Diplomatic Navy)
+# Konfigurasi Halaman & Sistem Visual (Warm Paper + Diplomatic Navy)
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Indonesia Export Market Intelligence | BSKLN Kemlu",
+    page_title="Indonesia Export Market Intelligence",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -34,21 +32,83 @@ st.set_page_config(
 INK = "#14181F"
 MUTED = "#5A6270"
 HAIRLINE = "#E2DFD8"
-PAPER = "#F9F8F6"
-SURFACE = "#FFFFFF"
 NAVY = "#1B365D"
 TEAL = "#0F766E"
 OCHRE = "#B45309"
-SLATE = "#64748B"
 STEEL = "#3B6998"
 
 CHART_PALETTE = [NAVY, TEAL, OCHRE, STEEL, "#7C6F64"]
 
+# Pemetaan lengkap Bahasa Indonesia untuk 35 komoditas HS 4-digit, sektor, dan klaster
+HS4_LABELS_ID: dict[str, str] = {
+    "0306": "Udang dan Krustasea (Segar, Beku, maupun Olahan Ringan)",
+    "0901": "Kopi (Biji, Sangrai, maupun Dekafeinasi)",
+    "1511": "Minyak Kelapa Sawit dan Fraksinya",
+    "1513": "Minyak Kelapa (Kopra) dan Minyak Inti Sawit",
+    "1604": "Ikan Olahan atau Diawetkan (Tuna, Sarden, dan Sejenisnya)",
+    "1804": "Lemak, Mentega, dan Minyak Kakao",
+    "2603": "Bijih dan Konsentrat Tembaga",
+    "2701": "Batu Bara dan Bahan Bakar Padat Turunannya",
+    "2711": "Gas Bumi dan Hidrokarbon Gas Lainnya (LNG/LPG)",
+    "2905": "Alkohol Asiklik dan Turunan Kimianya",
+    "3102": "Pupuk Mineral atau Kimia Mengandung Nitrogen",
+    "3823": "Asam Lemak Monokarboksilat Industri (Oleokimia)",
+    "4001": "Karet Alam dan Getah Alam Sejenis",
+    "4011": "Ban Pneumatik Baru dari Karet",
+    "4412": "Kayu Lapis (Plywood) dan Panel Kayu Laminasi",
+    "4703": "Pulp Kayu Kimia (Soda atau Sulfat)",
+    "4802": "Kertas dan Kertas Karton Tanpa Lapisan",
+    "6109": "Kaus Oblong, Singlet, dan Rompi Rajutan",
+    "6203": "Setelan, Jaket, dan Celana Pria/Anak Laki-Laki",
+    "6403": "Alas Kaki Bagian Atas Kulit dengan Sol Karet/Plastik",
+    "6404": "Alas Kaki Bagian Atas Tekstil dengan Sol Karet/Plastik",
+    "7113": "Perhiasan dan Bagiannya dari Logam Mulia",
+    "7202": "Paduan Besi (Ferro-Alloys / Feronikel)",
+    "7219": "Baja Nirkarat Canai Datar (Lebar >= 600 mm)",
+    "7403": "Tembaga Murni dan Paduan Tembaga Tidak Ditempa",
+    "7501": "Nickel Matte, Sinter Oksida Nikel, dan Produk Antara Nikel",
+    "7601": "Aluminium Tidak Ditempa (Unwrought Aluminium)",
+    "8471": "Mesin Pengolah Data Otomatis (Komputer dan Unitnya)",
+    "8504": "Transformator Listrik, Konverter Statis, dan Induktor",
+    "8517": "Perangkat Telepon dan Peralatan Komunikasi",
+    "8541": "Perangkat Semikonduktor, Sel Fotovoltaik (Panel Surya), dan LED",
+    "8544": "Kawat, Kabel Listrik Berinsulasi, dan Kabel Serat Optik",
+    "8703": "Kendaraan Bermotor Penumpang (Mobil)",
+    "8708": "Komponen dan Aksesori Kendaraan Bermotor",
+    "9403": "Furnitur dan Bagiannya",
+}
+
+SECTOR_LABELS_ID: dict[str, str] = {
+    "Energy & Minerals": "Energi & Mineral",
+    "Metals & Downstream": "Logam & Hilirisasi",
+    "Agro & Oleochemicals": "Agro & Oleokimia",
+    "Fisheries & Food": "Perikanan & Pangan",
+    "Forestry & Paper": "Kehutanan & Kertas",
+    "Chemicals": "Kimia",
+    "Automotive & Mobility": "Otomotif & Mobilitas",
+    "Electronics & Machinery": "Elektronika & Mesin",
+    "Footwear & Apparel": "Alas Kaki & Pakaian",
+    "Furniture & Lifestyle": "Furnitur & Gaya Hidup",
+}
+
+CLUSTER_LABELS_ID: dict[str, str] = {
+    "Tier 1: Priority Growth Stars": "Klaster 1: Bintang Pertumbuhan Prioritas",
+    "Tier 2: Stable Mature Markets": "Klaster 2: Pasar Mapan & Stabil",
+    "Tier 3: Stagnant / Contracting": "Klaster 3: Stagnan / Menurun",
+    "Tier 4: Low Priority / Incomplete": "Klaster 4: Prioritas Rendah / Data Kurang Lengkap",
+}
+
+SCENARIO_LABELS_ID: dict[str, str] = {
+    "S1_Missing_Latest_Year_2025": "Skenario 1: Data Tahun 2025 Dihapus",
+    "S2_Export_Value_Shock_Plus100Pct": "Skenario 2: Ekspor 2025 Jepang HS 7113 Naik +100%",
+    "S3_Exclude_Consistency_Indicator": "Skenario 3: Indikator Konsistensi Dihapus",
+}
+
 TIER_COLORS = {
-    "Tier 1: Priority Growth Stars": NAVY,
-    "Tier 2: Stable Mature Markets": TEAL,
-    "Tier 3: Stagnant / Contracting": OCHRE,
-    "Tier 4: Low Priority / Incomplete": "#9CA3AF",
+    "Klaster 1: Bintang Pertumbuhan Prioritas": NAVY,
+    "Klaster 2: Pasar Mapan & Stabil": TEAL,
+    "Klaster 3: Stagnan / Menurun": OCHRE,
+    "Klaster 4: Prioritas Rendah / Data Kurang Lengkap": "#9CA3AF",
 }
 
 st.markdown(
@@ -61,12 +121,12 @@ st.markdown(
         color: #14181F;
     }
     .block-container {
-        padding-top: 2rem;
+        padding-top: 3.1rem;
         padding-bottom: 3rem;
         max-width: 1220px;
     }
 
-    /* Sidebar restraint: calm slate-navy multiselect chips instead of loud red */
+    /* Sidebar: chip filter biru-slate tenang + kartu ringkasan rapi */
     section[data-testid="stSidebar"] {
         border-right: 1px solid #E2DFD8;
     }
@@ -81,20 +141,47 @@ st.markdown(
     section[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
         fill: #1B365D !important;
     }
-
-    /* Editorial Masthead (no heavy dark banner or generic left-stripe box) */
-    .masthead {
-        padding-bottom: 1.1rem;
-        border-bottom: 1.5px solid #14181F;
-        margin-bottom: 1.4rem;
+    .sb-card {
+        background: #FFFFFF;
+        border: 1px solid #E2DFD8;
+        border-radius: 6px;
+        padding: 0.7rem 0.85rem;
+        margin-top: 0.35rem;
+        margin-bottom: 0.5rem;
     }
-    .masthead-kicker {
-        font-size: 0.73rem;
+    .sb-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        padding: 0.24rem 0;
+        border-bottom: 1px solid #F1EFEA;
+    }
+    .sb-row:last-child { border-bottom: none; }
+    .sb-key { color: #5A6270; }
+    .sb-val { color: #14181F; font-weight: 600; text-align: right; }
+    .sb-badge-ok {
+        background: #DCFCE7;
+        color: #166534;
+        padding: 0.08rem 0.42rem;
+        border-radius: 4px;
+        font-size: 0.74rem;
         font-weight: 600;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: #5A6270;
-        margin-bottom: 0.35rem;
+    }
+    .sb-badge-warn {
+        background: #FEF3C7;
+        color: #92400E;
+        padding: 0.08rem 0.42rem;
+        border-radius: 4px;
+        font-size: 0.74rem;
+        font-weight: 600;
+    }
+
+    /* Header Editorial Bersih */
+    .masthead {
+        padding-bottom: 1rem;
+        border-bottom: 1.5px solid #14181F;
+        margin-bottom: 1.35rem;
     }
     .masthead-title {
         font-family: 'Newsreader', Georgia, serif;
@@ -105,13 +192,13 @@ st.markdown(
         margin: 0 0 0.35rem 0;
     }
     .masthead-sub {
-        font-size: 0.92rem;
+        font-size: 0.91rem;
         color: #4B5563;
         margin: 0;
         line-height: 1.45;
     }
 
-    /* Clean KPI strip */
+    /* Kartu KPI */
     [data-testid="stMetric"] {
         background: #FFFFFF;
         border: 1px solid #E2DFD8;
@@ -129,7 +216,7 @@ st.markdown(
         color: #14181F !important;
     }
 
-    /* Refined Tabs */
+    /* Navigasi Tab */
     .stTabs [data-baseweb="tab-list"] {
         gap: 1.4rem;
         border-bottom: 1px solid #E2DFD8;
@@ -146,7 +233,7 @@ st.markdown(
         font-weight: 600 !important;
     }
 
-    /* Section typography */
+    /* Tipografi Subbagian */
     .sec-title {
         font-size: 1.02rem;
         font-weight: 600;
@@ -159,7 +246,7 @@ st.markdown(
         margin: 0 0 0.75rem 0;
     }
 
-    /* Flagship #1 recommendation highlight (distinct from #2-#5 list) */
+    /* Panel Prioritas Utama #1 */
     .flagship-panel {
         background: #FFFFFF;
         border: 1px solid #D5DCE6;
@@ -169,16 +256,16 @@ st.markdown(
         margin-bottom: 1.1rem;
     }
     .flagship-label {
-        font-size: 0.72rem;
+        font-size: 0.73rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #1B365D;
         margin-bottom: 0.25rem;
     }
     .flagship-headline {
         font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.35rem;
+        font-size: 1.32rem;
         font-weight: 600;
         color: #14181F;
         margin-bottom: 0.35rem;
@@ -189,7 +276,7 @@ st.markdown(
         line-height: 1.55;
     }
 
-    /* Editorial analytical note (subtle paper tone, no heavy chrome) */
+    /* Catatan Analitis */
     .editorial-note {
         background: #F1EFEA;
         border-radius: 6px;
@@ -225,7 +312,7 @@ st.markdown(
 
 
 def style_plotly(fig: go.Figure, height: int = 360) -> go.Figure:
-    """Apply consistent publication-grade Plotly layout (clean light canvas, subtle grid)."""
+    """Layout Plotly konsisten dengan latar terang bersih dan garis grid halus."""
     fig.update_layout(
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
@@ -255,7 +342,7 @@ def style_plotly(fig: go.Figure, height: int = 360) -> go.Figure:
 
 
 # ---------------------------------------------------------------------------
-# Cached Data Loaders (Direct from SQLite + Processed Artifacts)
+# Pemuatan Data (Langsung dari SQLite & Hasil Olahan)
 # ---------------------------------------------------------------------------
 @st.cache_data(ttl=300)
 def load_all_data(db_path: Path = DB_PATH):
@@ -273,6 +360,12 @@ def load_all_data(db_path: Path = DB_PATH):
         )
         logs_df = pd.read_sql_query("SELECT * FROM acquisition_logs ORDER BY id DESC", conn)
         sens_df = pd.read_sql_query("SELECT * FROM sensitivity_results", conn)
+
+    # Tambahkan kolom label Bahasa Indonesia yang utuh dan mudah dibaca
+    mart_df["produk_id"] = mart_df["hs_code"].map(HS4_LABELS_ID).fillna(mart_df["produk_label"])
+    mart_df["sektor_id"] = mart_df["sector"].map(SECTOR_LABELS_ID).fillna(mart_df["sector"])
+    mart_df["klaster_id"] = mart_df["cluster_label"].map(CLUSTER_LABELS_ID).fillna(mart_df["cluster_label"])
+    sens_df["produk_id"] = sens_df["hs_code"].map(HS4_LABELS_ID).fillna(sens_df["produk_label"])
 
     ml_eval_path = DATA_PROCESSED_DIR / "ml_evaluation.json"
     ml_eval = json.loads(ml_eval_path.read_text(encoding="utf-8")) if ml_eval_path.exists() else {}
@@ -303,7 +396,7 @@ def fmt_usd(val: float) -> str:
 raw_df, mart_df, logs_df, sens_df, ml_eval, sens_summary, ai_eval = load_all_data()
 
 # ---------------------------------------------------------------------------
-# Sidebar Controls
+# Sidebar: Filter & Kartu Ringkasan Rapi
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("**Filter Cakupan Data**")
@@ -313,11 +406,11 @@ with st.sidebar:
         options=all_partners,
         default=all_partners,
     )
-    all_sectors = sorted(mart_df["sector"].unique().tolist())
-    selected_sectors = st.multiselect(
+    all_sectors_id = sorted(mart_df["sektor_id"].unique().tolist())
+    selected_sectors_id = st.multiselect(
         "Sektor Komoditas",
-        options=all_sectors,
-        default=all_sectors,
+        options=all_sectors_id,
+        default=all_sectors_id,
     )
     year_range = st.slider(
         "Periode Tahun",
@@ -326,32 +419,44 @@ with st.sidebar:
         value=(2020, 2025),
     )
 
-    st.divider()
+    st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
     st.markdown("**Ringkasan Dataset**")
-    st.caption(
-        f"Sumber: UN Comtrade Public API\n\n"
-        f"Baris tersimpan: **{len(raw_df):,}**\n\n"
-        f"Komoditas: **{raw_df['hs_code'].nunique()} HS 4-digit** · "
-        f"Pasangan ekspor: **{len(mart_df)}**"
+    st.markdown(
+        f'<div class="sb-card">'
+        f'<div class="sb-row"><span class="sb-key">Sumber Data</span><span class="sb-val">UN Comtrade API</span></div>'
+        f'<div class="sb-row"><span class="sb-key">Total Baris</span><span class="sb-val">{len(raw_df):,} baris</span></div>'
+        f'<div class="sb-row"><span class="sb-key">Komoditas</span><span class="sb-val">{raw_df["hs_code"].nunique()} HS 4-digit</span></div>'
+        f'<div class="sb-row"><span class="sb-key">Pasangan Ekspor</span><span class="sb-val">{len(mart_df)} kombinasi</span></div>'
+        f'</div>',
+        unsafe_allow_html=True,
     )
 
-    st.divider()
     st.markdown("**Pengaturan AI Analyst**")
     llm_cfg = get_llm_config()
-    api_status = "Terhubung" if llm_cfg["api_key"] else "Fallback Lokal"
-    st.caption(f"Model: `{llm_cfg['model']}` · Status: **{api_status}**")
+    status_badge = (
+        '<span class="sb-badge-ok">Terhubung</span>'
+        if llm_cfg["api_key"]
+        else '<span class="sb-badge-warn">Fallback Lokal</span>'
+    )
+    st.markdown(
+        f'<div class="sb-card">'
+        f'<div class="sb-row"><span class="sb-key">Model Aktif</span><span class="sb-val">{llm_cfg["model"]}</span></div>'
+        f'<div class="sb-row"><span class="sb-key">Status API</span><span class="sb-val">{status_badge}</span></div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
     custom_key = st.text_input(
-        "Override API Key (opsional)",
+        "API Key Kustom (opsional)",
         type="password",
-        placeholder="Kosongkan untuk pakai secrets/.env",
+        placeholder="Kosongkan jika pakai bawaan",
     )
 
 if not selected_partners:
     selected_partners = all_partners
-if not selected_sectors:
-    selected_sectors = all_sectors
+if not selected_sectors_id:
+    selected_sectors_id = all_sectors_id
 
-hs_in_sectors = set(mart_df.loc[mart_df["sector"].isin(selected_sectors), "hs_code"])
+hs_in_sectors = set(mart_df.loc[mart_df["sektor_id"].isin(selected_sectors_id), "hs_code"])
 raw_filt = raw_df[
     (raw_df["partner"].isin(selected_partners))
     & (raw_df["year"].between(year_range[0], year_range[1]))
@@ -360,17 +465,16 @@ raw_filt = raw_df[
 
 mart_filt = mart_df[
     (mart_df["partner"].isin(selected_partners))
-    & (mart_df["sector"].isin(selected_sectors))
+    & (mart_df["sektor_id"].isin(selected_sectors_id))
 ].copy()
 
 # ---------------------------------------------------------------------------
-# Editorial Masthead
+# Header Editorial Bersih (Tanpa Kicker Terpotong)
 # ---------------------------------------------------------------------------
 st.markdown(
     """
     <div class="masthead">
-        <div class="masthead-kicker">Pusat SK IKAD · BSKLN · Kementerian Luar Negeri Republik Indonesia</div>
-        <h1 class="masthead-title">Indonesia Export Market Intelligence (2020 s.d. 2025)</h1>
+        <h1 class="masthead-title">Indonesia Export Market Intelligence</h1>
         <p class="masthead-sub">
             Pemetaan potensi pengembangan ekspor Indonesia pada 35 komoditas HS 4-digit di 5 negara partner utama
             (China, Jepang, India, Amerika Serikat, Korea Selatan) berbasis data resmi UN Comtrade API.
@@ -381,7 +485,7 @@ st.markdown(
 )
 
 # ---------------------------------------------------------------------------
-# Navigation Tabs
+# Navigasi Tab
 # ---------------------------------------------------------------------------
 tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
@@ -453,14 +557,15 @@ with tab1:
             .sum()
         )
         partner_bal["usd_bn"] = partner_bal["trade_value"] / 1e9
+        partner_bal["aliran_id"] = partner_bal["trade_flow"].map({"Export": "Ekspor", "Import": "Impor"})
         fig_bar = px.bar(
             partner_bal,
             x="partner",
             y="usd_bn",
-            color="trade_flow",
+            color="aliran_id",
             barmode="group",
-            labels={"partner": "", "usd_bn": "USD Miliar", "trade_flow": ""},
-            color_discrete_map={"Export": NAVY, "Import": "#CBD5E1"},
+            labels={"partner": "", "usd_bn": "USD Miliar", "aliran_id": ""},
+            color_discrete_map={"Ekspor": NAVY, "Impor": "#CBD5E1"},
         )
         fig_bar = style_plotly(fig_bar, height=350)
         st.plotly_chart(fig_bar, use_container_width=True)
@@ -470,12 +575,12 @@ with tab1:
     st.markdown('<div class="sec-note">Pilih kode HS4 untuk membandingkan lintasan ekspor ke seluruh negara partner.</div>', unsafe_allow_html=True)
 
     hs_options = (
-        mart_filt[["hs_code", "produk_label"]]
+        mart_filt[["hs_code", "produk_id"]]
         .drop_duplicates()
         .sort_values("hs_code")
     )
     hs_display_map = {
-        f"{r.hs_code}: {r.produk_label[:78]}": r.hs_code for r in hs_options.itertuples()
+        f"{r.hs_code}: {r.produk_id}": r.hs_code for r in hs_options.itertuples()
     }
     if hs_display_map:
         default_idx = next((i for i, k in enumerate(hs_display_map) if k.startswith("8541")), 0)
@@ -515,17 +620,16 @@ with tab1:
         leader_share = top_partner_exp.iloc[0] / max(total_exp, 1) * 100
         active_hs_count = int(raw_filt["hs_code"].nunique())
         balance_word = "surplus" if trade_bal >= 0 else "defisit"
+        partners_text = ", ".join(sorted(selected_partners))
         st.markdown(
-            f"""
-            <div class="editorial-note">
-                <strong>Ringkasan Analitis:</strong> Pada cakupan <strong>{active_hs_count} komoditas HS4</strong>
-                (periode {year_range[0]} s.d. {year_range[1]}), Indonesia membukukan {balance_word} sebesar
-                <strong>{fmt_usd(abs(trade_bal))}</strong>. <strong>{leader}</strong> merupakan tujuan ekspor terbesar
-                dengan pangsa <strong>{leader_share:.1f}%</strong>. Namun, skala ekspor yang besar tidak otomatis
-                mencerminkan pertumbuhan yang cepat dan stabil. Gunakan tab <em>Potensi &amp; Rekomendasi</em>
-                untuk melihat pemeringkatan kombinasi produk dan negara berdasarkan empat pilar terukur.
-            </div>
-            """,
+            f'<div class="editorial-note">'
+            f'<strong>Ringkasan Analitis:</strong> Pada cakupan <strong>{active_hs_count} komoditas HS4</strong> '
+            f'untuk pasar <strong>{partners_text}</strong> (periode {year_range[0]} s.d. {year_range[1]}), '
+            f'Indonesia membukukan {balance_word} sebesar <strong>{fmt_usd(abs(trade_bal))}</strong>. '
+            f'<strong>{leader}</strong> merupakan tujuan ekspor terbesar dengan pangsa <strong>{leader_share:.1f}%</strong>. '
+            f'Namun, skala ekspor yang besar tidak otomatis mencerminkan pertumbuhan yang cepat dan stabil. '
+            f'Gunakan tab <em>Potensi &amp; Rekomendasi</em> untuk melihat pemeringkatan kombinasi produk dan negara berdasarkan empat pilar terukur.'
+            f'</div>',
             unsafe_allow_html=True,
         )
 
@@ -535,31 +639,28 @@ with tab1:
 with tab2:
     st.markdown('<div class="sec-title">Rekomendasi Prioritas Pengembangan Ekspor (Top 5)</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sec-note">Skor Komposit (0 sampai 100) menggabungkan Nilai Ekspor (30%), CAGR (30%), Konsistensi Pertumbuhan (25%), dan Kelengkapan Data (15%).</div>',
+        '<div class="sec-note">Skor Komposit (0 sampai 100) menggabungkan Nilai Ekspor (30%), Pertumbuhan CAGR (30%), Konsistensi Pertumbuhan (25%), dan Kelengkapan Data (15%).</div>',
         unsafe_allow_html=True,
     )
 
     if not mart_filt.empty:
         top1 = mart_filt.iloc[0]
         st.markdown(
-            f"""
-            <div class="flagship-panel">
-                <div class="flagship-label">Prioritas Utama · Peringkat #1 · {top1['cluster_label']}</div>
-                <div class="flagship-headline">{top1['partner']}: HS {top1['hs_code']} ({top1['sector']}) · Skor {top1['potential_score']:.2f} / 100</div>
-                <div class="flagship-body">
-                    <strong>Komoditas:</strong> {top1['produk_label']}<br>
-                    Total ekspor 2020 s.d. 2025 mencapai <strong>{fmt_usd(top1['total_export_usd'])}</strong>
-                    (ekspor 2025: <strong>{fmt_usd(top1['latest_export_usd'])}</strong>), dengan pertumbuhan CAGR
-                    <strong>{top1['cagr_pct']:+.1f}%</strong>, indeks konsistensi <strong>{top1['consistency_index']:.2f}</strong>,
-                    dan kelengkapan data <strong>{top1['completeness_ratio']*100:.0f}%</strong> ({int(top1['years_available'])}/6 tahun).
-                    Posisi #1 tetap bertahan pada seluruh 3 skenario uji sensitivitas.
-                </div>
-            </div>
-            """,
+            f'<div class="flagship-panel">'
+            f'<div class="flagship-label">Prioritas Utama · Peringkat #{int(top1["priority_rank"])} · {top1["klaster_id"]}</div>'
+            f'<div class="flagship-headline">{top1["partner"]}: HS {top1["hs_code"]} ({top1["sektor_id"]}) · Skor {top1["potential_score"]:.2f} / 100</div>'
+            f'<div class="flagship-body">'
+            f'<strong>Komoditas:</strong> {top1["produk_id"]}<br>'
+            f'Total ekspor periode 2020 s.d. 2025 mencapai <strong>{fmt_usd(top1["total_export_usd"])}</strong> '
+            f'(ekspor tahun 2025: <strong>{fmt_usd(top1["latest_export_usd"])}</strong>), dengan rata-rata pertumbuhan tahunan (CAGR) '
+            f'<strong>{top1["cagr_pct"]:+.1f}%</strong>, indeks konsistensi <strong>{top1["consistency_index"]:.2f}</strong>, '
+            f'dan kelengkapan data <strong>{top1["completeness_ratio"]*100:.0f}%</strong> ({int(top1["years_available"])}/6 tahun). '
+            f'Kombinasi ini tetap bertahan pada posisi teratas di seluruh 3 skenario uji konsistensi.'
+            f'</div>'
+            f'</div>',
             unsafe_allow_html=True,
         )
 
-        # Ranks #2 to #5 in a clean structured table with explicit rationale & risk notes
         rest_top = mart_filt.iloc[1:5].copy()
         if not rest_top.empty:
             rows_html = []
@@ -568,19 +669,19 @@ with tab2:
                 badge = (
                     '<span class="risk-tag">Perlu Verifikasi Volatilitas</span>'
                     if is_vol
-                    else '<span class="ok-tag">Stabil / Kuat</span>'
+                    else '<span class="ok-tag">Stabil &amp; Kuat</span>'
                 )
                 alasan = (
-                    f"Ekspor 2025 turun ke {fmt_usd(r.latest_export_usd)} & konsistensi {r.consistency_index:.2f}; "
-                    f"perlu cek stabilitas permintaan sebelum ekspansi agresif."
+                    f"Ekspor 2025 turun ke {fmt_usd(r.latest_export_usd)} dengan indeks konsistensi {r.consistency_index:.2f}. "
+                    f"Perlu verifikasi stabilitas permintaan sebelum ekspansi agresif."
                     if is_vol
                     else f"Skala {fmt_usd(r.total_export_usd)} (2025: {fmt_usd(r.latest_export_usd)}), "
-                         f"CAGR {r.cagr_pct:+.1f}%, konsistensi {r.consistency_index:.2f}, masuk {r.cluster_label}."
+                         f"CAGR {r.cagr_pct:+.1f}%, konsistensi {r.consistency_index:.2f}, masuk {r.klaster_id}."
                 )
                 rows_html.append(
                     f'<tr style="border-bottom:1px solid #ECEAE4;">'
                     f'<td style="padding:0.65rem 0.6rem; font-weight:700; color:#1B365D;">#{r.priority_rank}</td>'
-                    f'<td style="padding:0.65rem 0.6rem;"><strong>{r.partner}</strong><br><span style="color:#5A6270;font-size:0.8rem;">HS {r.hs_code} · {r.sector}</span></td>'
+                    f'<td style="padding:0.65rem 0.6rem;"><strong>{r.partner}</strong><br><span style="color:#5A6270;font-size:0.8rem;">HS {r.hs_code}: {r.produk_id}</span></td>'
                     f'<td style="padding:0.65rem 0.6rem; font-weight:700;">{r.potential_score:.2f}</td>'
                     f'<td style="padding:0.65rem 0.6rem;">{fmt_usd(r.total_export_usd)}<br><span style="color:#5A6270;font-size:0.8rem;">CAGR {r.cagr_pct:+.1f}%</span></td>'
                     f'<td style="padding:0.65rem 0.6rem;">{badge}<br><span style="font-size:0.82rem;color:#374151;">{alasan}</span></td>'
@@ -589,8 +690,8 @@ with tab2:
             table_html = (
                 '<table style="width:100%; border-collapse:collapse; background:#FFFFFF; border:1px solid #E2DFD8; border-radius:6px; font-size:0.86rem; margin-bottom:1.3rem;">'
                 '<thead><tr style="background:#F1EFEA; text-align:left; font-size:0.77rem; text-transform:uppercase; letter-spacing:0.05em; color:#5A6270;">'
-                '<th style="padding:0.6rem;">Rank</th>'
-                '<th style="padding:0.6rem;">Partner &amp; Komoditas</th>'
+                '<th style="padding:0.6rem;">Peringkat</th>'
+                '<th style="padding:0.6rem;">Negara &amp; Komoditas</th>'
                 '<th style="padding:0.6rem;">Skor</th>'
                 '<th style="padding:0.6rem;">Skala &amp; CAGR</th>'
                 '<th style="padding:0.6rem;">Status &amp; Alasan Rekomendasi</th>'
@@ -634,7 +735,7 @@ with tab2:
             y="cagr_pct",
             size="potential_score",
             color="consistency_index",
-            hover_name="produk_label",
+            hover_name="produk_id",
             hover_data={
                 "partner": True,
                 "hs_code": True,
@@ -646,8 +747,8 @@ with tab2:
             log_x=True,
             color_continuous_scale="Teal",
             labels={
-                "total_export_usd": "Total Ekspor 2020 s.d. 2025 (USD, log)",
-                "cagr_pct": "CAGR (%, cap 150%)",
+                "total_export_usd": "Total Ekspor 2020 s.d. 2025 (USD, skala log)",
+                "cagr_pct": "CAGR (%, batas atas 150%)",
                 "consistency_index": "Konsistensi",
             },
         )
@@ -667,10 +768,12 @@ with tab2:
                 target_years=YEARS,
                 weights={"value": wv, "growth": wg, "consistency": wc, "completeness": wl},
             )
+            sim_df["produk_id"] = sim_df["hs_code"].map(HS4_LABELS_ID).fillna(sim_df["produk_label"])
+            sim_df["sektor_id"] = sim_df["sector"].map(SECTOR_LABELS_ID).fillna(sim_df["sector"])
             st.dataframe(
                 sim_df[
                     [
-                        "priority_rank", "partner", "hs_code", "sector",
+                        "priority_rank", "partner", "hs_code", "produk_id", "sektor_id",
                         "total_export_usd", "cagr_pct", "consistency_index",
                         "completeness_ratio", "potential_score",
                     ]
@@ -683,9 +786,9 @@ with tab2:
         st.dataframe(
             mart_filt[
                 [
-                    "priority_rank", "partner", "hs_code", "produk_label", "sector",
+                    "priority_rank", "partner", "hs_code", "produk_id", "sektor_id",
                     "total_export_usd", "latest_export_usd", "cagr_pct",
-                    "consistency_index", "completeness_ratio", "potential_score", "cluster_label",
+                    "consistency_index", "completeness_ratio", "potential_score", "klaster_id",
                 ]
             ],
             use_container_width=True,
@@ -698,16 +801,32 @@ with tab2:
 with tab3:
     st.markdown('<div class="sec-title">Segmentasi Pasar Ekspor: K-Means Clustering (k = 4)</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sec-note">Unsupervised clustering pada 4 fitur terstandarisasi (StandardScaler + log1p + CAGR winsorizing).</div>',
+        '<div class="sec-note">Pengelompokan otomatis pada 4 fitur terstandarisasi (StandardScaler, log1p nilai ekspor, dan pembatasan outlier CAGR).</div>',
         unsafe_allow_html=True,
     )
 
     if ml_eval:
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Jumlah Klaster (k)", ml_eval["hyperparameters"]["n_clusters"])
-        m2.metric("Silhouette Score", f"{ml_eval['chosen_k_metrics']['silhouette_score']:.4f}")
-        m3.metric("Davies-Bouldin Index", f"{ml_eval['chosen_k_metrics']['davies_bouldin_index']:.4f}")
-        m4.metric("PCA 2D Variance", f"{sum(ml_eval['pca_explained_variance_ratio']) * 100:.1f}%")
+        m1.metric(
+            "Jumlah Klaster (k)",
+            ml_eval["hyperparameters"]["n_clusters"],
+            help="Jumlah kelompok pasar strategis yang dipilih dari evaluasi k = 2 sampai k = 6.",
+        )
+        m2.metric(
+            "Silhouette Score",
+            f"{ml_eval['chosen_k_metrics']['silhouette_score']:.4f}",
+            help="Dihitung dari sklearn silhouette_score (-1 sampai +1). Makin tinggi berarti anggota di dalam satu klaster makin rapat dan terpisah jelas dari klaster lain.",
+        )
+        m3.metric(
+            "Davies-Bouldin Index",
+            f"{ml_eval['chosen_k_metrics']['davies_bouldin_index']:.4f}",
+            help="Dihitung dari sklearn davies_bouldin_score. Makin kecil (mendekati 0) berarti pemisahan antar klaster makin baik.",
+        )
+        m4.metric(
+            "PCA 2D Variance",
+            f"{sum(ml_eval['pca_explained_variance_ratio']) * 100:.1f}%",
+            help="Proporsi informasi asli dari 4 fitur yang berhasil dipertahankan saat diproyeksikan ke grafik 2 dimensi (PC1 45.2% + PC2 30.1%).",
+        )
 
     st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
     col_ml1, col_ml2 = st.columns([1.3, 1], gap="large")
@@ -718,9 +837,9 @@ with tab3:
             mart_filt,
             x="pca_1",
             y="pca_2",
-            color="cluster_label",
+            color="klaster_id",
             size="potential_score",
-            hover_name="produk_label",
+            hover_name="produk_id",
             hover_data={
                 "partner": True,
                 "hs_code": True,
@@ -732,7 +851,7 @@ with tab3:
                 "pca_2": False,
             },
             color_discrete_map=TIER_COLORS,
-            labels={"pca_1": "PC 1 (Skala & Kelengkapan)", "pca_2": "PC 2 (Pertumbuhan & Konsistensi)", "cluster_label": ""},
+            labels={"pca_1": "PC 1 (Skala & Kelengkapan)", "pca_2": "PC 2 (Pertumbuhan & Konsistensi)", "klaster_id": ""},
         )
         fig_pca = style_plotly(fig_pca, height=390)
         st.plotly_chart(fig_pca, use_container_width=True)
@@ -764,7 +883,9 @@ with tab3:
 
     if ml_eval and "cluster_profiles" in ml_eval:
         st.markdown('<div class="sec-title">Profil Rata-Rata Setiap Klaster</div>', unsafe_allow_html=True)
-        prof_df = pd.DataFrame(ml_eval["cluster_profiles"])[
+        prof_df = pd.DataFrame(ml_eval["cluster_profiles"])
+        prof_df["cluster_label"] = prof_df["cluster_label"].map(CLUSTER_LABELS_ID).fillna(prof_df["cluster_label"])
+        prof_df = prof_df[
             [
                 "cluster_label", "count", "mean_potential_score",
                 "mean_export_usd_m", "mean_cagr_pct", "mean_consistency", "mean_completeness",
@@ -787,7 +908,7 @@ with tab3:
         <div class="editorial-note">
             <strong>Keterbatasan Metode K-Means:</strong> Mengasumsikan bentuk klaster sferis dengan varians sebanding,
             sensitif terhadap outlier ekstrem (dimitigasi dengan <code>log1p</code> dan winsorizing CAGR), serta bersifat
-            <em>static snapshot</em> yang belum memuat faktor non-perdagangan seperti tarif bea masuk, perjanjian FTA/CEPA, atau kapasitas produksi domestik.
+            potret statis yang belum memuat faktor non-perdagangan seperti tarif bea masuk, perjanjian FTA/CEPA, atau kapasitas produksi domestik.
         </div>
         """,
         unsafe_allow_html=True,
@@ -804,21 +925,26 @@ with tab3:
         s_cols = st.columns(3, gap="medium")
         for col, s in zip(s_cols, sens_summary):
             with col:
-                title_clean = s["scenario_name"].replace("_", " ")
+                title_clean = SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"].replace("_", " "))
                 st.markdown(f"**{title_clean}**")
-                st.metric("Spearman Rank Corr (ρ)", f"{s['spearman_rank_corr']:.4f}")
-                st.metric("Top-5 Overlap", f"{s['top5_overlap']} / 5 ({s['top5_overlap_pct']}%)")
+                st.metric("Korelasi Peringkat Spearman", f"{s['spearman_rank_corr']:.4f}")
+                st.metric("Kesamaan Top 5", f"{s['top5_overlap']} / 5 ({s['top5_overlap_pct']}%)")
                 st.caption(s["description"])
 
-        chosen_scen = st.selectbox(
+        scen_map = {
+            SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"]): s["scenario_name"]
+            for s in sens_summary
+        }
+        chosen_scen_label = st.selectbox(
             "Detail pergeseran peringkat per skenario:",
-            options=[s["scenario_name"] for s in sens_summary],
+            options=list(scen_map.keys()),
         )
+        chosen_scen = scen_map[chosen_scen_label]
         scen_detail = sens_df[sens_df["scenario_name"] == chosen_scen].sort_values("baseline_rank")
         st.dataframe(
             scen_detail[
                 [
-                    "partner", "hs_code", "produk_label",
+                    "partner", "hs_code", "produk_id",
                     "baseline_rank", "scenario_rank", "rank_change",
                     "baseline_score", "scenario_score", "score_diff",
                 ]
@@ -831,15 +957,15 @@ with tab3:
 # TAB 4: AI Trade Analyst Chatbot & Evaluasi Akurasi (Bagian 4)
 # ===========================================================================
 with tab4:
-    st.markdown('<div class="sec-title">AI Trade Analyst (Grounded pada Database SQLite)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">AI Trade Analyst (Terhubung ke Database SQLite)</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="sec-note">Tanyakan alasan rekomendasi, perbandingan negara, risiko volatilitas, atau hasil uji konsistensi.</div>',
         unsafe_allow_html=True,
     )
 
     sample_qs = [
-        "Mengapa Amerika Serikat - HS 8541 menjadi rekomendasi peringkat 1?",
-        "Apa risiko pada rekomendasi India - HS 7113 dan alternatifnya yang lebih stabil?",
+        "Mengapa Amerika Serikat HS 8541 menjadi rekomendasi peringkat 1?",
+        "Apa risiko pada rekomendasi India HS 7113 dan alternatifnya yang lebih stabil?",
         "Bandingkan kinerja ekspor Indonesia ke China vs Jepang di dataset ini.",
         "Apa dampak jika data tahun 2025 dihapus pada hasil rekomendasi?",
     ]
@@ -873,7 +999,7 @@ with tab4:
                 )
             st.markdown(res["answer"])
             if res["mode"] == "llm_api":
-                st.caption(f"Model: `{res['model']}` · Grounded pada SQLite analytics mart")
+                st.caption(f"Model: `{res['model']}` · Terhubung ke tabel analitik SQLite")
             else:
                 st.caption(f"Mode: `{res['mode']}`" + (f" · {res['error']}" if res["error"] else ""))
 
@@ -900,13 +1026,13 @@ with tab4:
 with tab5:
     st.markdown('<div class="sec-title">Audit Pipeline Akuisisi Data & Idempotensi (Bagian 1)</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sec-note">Rekam jejak eksekusi UN Comtrade API, penanganan partial failure, dan 9 kolom wajib data mentah.</div>',
+        '<div class="sec-note">Rekam jejak eksekusi UN Comtrade API, penanganan kegagalan parsial, dan 9 kolom wajib data mentah.</div>',
         unsafe_allow_html=True,
     )
     l1, l2, l3, l4 = st.columns(4)
     l1.metric("Total Batch Log", len(logs_df))
-    l2.metric("Batch SUCCESS", int((logs_df["status"] == "SUCCESS").sum()))
-    l3.metric("Batch FAILED", int((logs_df["status"] == "FAILED").sum()))
+    l2.metric("Batch Berhasil", int((logs_df["status"] == "SUCCESS").sum()))
+    l3.metric("Batch Gagal", int((logs_df["status"] == "FAILED").sum()))
     l4.metric("Rata-rata Latensi", f"{logs_df['duration_ms'].mean():,.0f} ms" if len(logs_df) else "0 ms")
 
     st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
@@ -923,7 +1049,7 @@ with tab5:
         hide_index=True,
     )
 
-    st.markdown('<div class="sec-title">Cuplikan Data Mentah (`raw_trade_data`: 9 Kolom Wajib)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title">Cuplikan Data Mentah (`raw_trade_data`, 9 Kolom Wajib)</div>', unsafe_allow_html=True)
     st.dataframe(
         raw_df[
             [
