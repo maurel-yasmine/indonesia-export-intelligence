@@ -1,6 +1,7 @@
 # Indonesia Export Market Intelligence: Analytic Engineer Technical Test
 
 **Live Dashboard & AI Chatbot**: https://indonesia-export-intelligence.streamlit.app/
+**Slide Presentasi (Google Slides)**: https://docs.google.com/presentation/d/1U9xWftZXy-IJA1k1B23PzmnVl84iaMH5RppMUTsz8dw/edit?usp=drivesdk
 
 Solusi *end-to-end* untuk **Technical Test Calon Peserta Magang 2027: Posisi Analytic Engineer (Data Engineer & Data Scientist)** di **Pusat SK IKAD, BSKLN, Kementerian Luar Negeri Republik Indonesia**.
 
