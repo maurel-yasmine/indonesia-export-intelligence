@@ -217,6 +217,14 @@ def _deterministic_fallback(question: str, db_path: Path = DB_PATH) -> str:
     )
 
 
+def _sanitize_no_dashes(text: str) -> str:
+    """Ensure LLM responses never contain em-dashes, en-dashes, or double-hyphen dashes."""
+    text = text.replace(" — ", ", ").replace("—", ", ")
+    text = text.replace(" – ", " s.d. ").replace("–", " s.d. ")
+    text = text.replace(" -- ", ", ").replace("--", "-")
+    return text
+
+
 def ask_trade_analyst(
     question: str,
     chat_history: list[dict[str, str]] | None = None,
@@ -231,7 +239,7 @@ def ask_trade_analyst(
 
     if not cfg["api_key"]:
         return {
-            "answer": _deterministic_fallback(question, db_path=db_path),
+            "answer": _sanitize_no_dashes(_deterministic_fallback(question, db_path=db_path)),
             "mode": "local_fallback",
             "model": "deterministic-sql",
             "error": None,
@@ -254,16 +262,16 @@ def ask_trade_analyst(
             temperature=0.1,
             max_tokens=1400,
         )
-        answer = resp.choices[0].message.content or ""
+        answer = _sanitize_no_dashes((resp.choices[0].message.content or "").strip())
         return {
-            "answer": answer.strip(),
+            "answer": answer,
             "mode": "llm_api",
             "model": cfg["model"],
             "error": None,
         }
     except Exception as exc:
         return {
-            "answer": _deterministic_fallback(question, db_path=db_path),
+            "answer": _sanitize_no_dashes(_deterministic_fallback(question, db_path=db_path)),
             "mode": "local_fallback_on_error",
             "model": cfg["model"],
             "error": f"{type(exc).__name__}: {exc}",
