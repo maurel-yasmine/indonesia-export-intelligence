@@ -1004,7 +1004,41 @@ with tab3:
                 st.metric("Kesamaan Top 5", f"{s['top5_overlap']} / 5 ({s['top5_overlap_pct']}%)")
                 st.caption(s["description"])
 
-        # Grafik batang perbandingan stabilitas 3 skenario (serasi dengan Slide 9)
+        scen_map = {
+            SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"]): s["scenario_name"]
+            for s in sens_summary
+        }
+        chosen_scen_label = st.selectbox(
+            "Detail pergeseran peringkat per skenario:",
+            options=list(scen_map.keys()),
+        )
+        chosen_scen = scen_map[chosen_scen_label]
+        scen_detail = sens_df[sens_df["scenario_name"] == chosen_scen].sort_values("baseline_rank")
+        st.dataframe(
+            scen_detail[
+                [
+                    "partner", "hs_code", "produk_id",
+                    "baseline_rank", "scenario_rank", "rank_change",
+                    "baseline_score", "scenario_score", "score_diff",
+                ]
+            ].head(15),
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "partner": "Negara",
+                "hs_code": "HS4",
+                "produk_id": st.column_config.TextColumn("Komoditas", width="medium"),
+                "baseline_rank": st.column_config.NumberColumn("Peringkat Awal", format="#%d"),
+                "scenario_rank": st.column_config.NumberColumn("Peringkat Skenario", format="#%d"),
+                "rank_change": st.column_config.NumberColumn("Perubahan Rank", format="%+d"),
+                "baseline_score": st.column_config.NumberColumn("Skor Awal", format="%.2f"),
+                "scenario_score": st.column_config.NumberColumn("Skor Skenario", format="%.2f"),
+                "score_diff": st.column_config.NumberColumn("Selisih Skor", format="%+.2f"),
+            },
+        )
+
+        st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
+        st.markdown('<div class="sec-title">Perbandingan Stabilitas 3 Skenario</div>', unsafe_allow_html=True)
         sens_chart_rows = []
         for s in sens_summary:
             lbl = SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"])
@@ -1041,39 +1075,6 @@ with tab3:
         fig_sens = style_plotly(fig_sens, height=330)
         fig_sens.update_yaxes(range=[0, 118])
         st.plotly_chart(fig_sens, use_container_width=True)
-
-        scen_map = {
-            SCENARIO_LABELS_ID.get(s["scenario_name"], s["scenario_name"]): s["scenario_name"]
-            for s in sens_summary
-        }
-        chosen_scen_label = st.selectbox(
-            "Detail pergeseran peringkat per skenario:",
-            options=list(scen_map.keys()),
-        )
-        chosen_scen = scen_map[chosen_scen_label]
-        scen_detail = sens_df[sens_df["scenario_name"] == chosen_scen].sort_values("baseline_rank")
-        st.dataframe(
-            scen_detail[
-                [
-                    "partner", "hs_code", "produk_id",
-                    "baseline_rank", "scenario_rank", "rank_change",
-                    "baseline_score", "scenario_score", "score_diff",
-                ]
-            ].head(15),
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "partner": "Negara",
-                "hs_code": "HS4",
-                "produk_id": st.column_config.TextColumn("Komoditas", width="medium"),
-                "baseline_rank": st.column_config.NumberColumn("Peringkat Awal", format="#%d"),
-                "scenario_rank": st.column_config.NumberColumn("Peringkat Skenario", format="#%d"),
-                "rank_change": st.column_config.NumberColumn("Perubahan Rank", format="%+d"),
-                "baseline_score": st.column_config.NumberColumn("Skor Awal", format="%.2f"),
-                "scenario_score": st.column_config.NumberColumn("Skor Skenario", format="%.2f"),
-                "score_diff": st.column_config.NumberColumn("Selisih Skor", format="%+.2f"),
-            },
-        )
 
 # ===========================================================================
 # TAB 4: AI Trade Analyst Chatbot & Evaluasi Akurasi (Bagian 4)
